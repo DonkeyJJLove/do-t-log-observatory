@@ -6,7 +6,7 @@ Czy można przestać czytać log i zachować poprawną decyzję? Repozytorium od
 
 **Logowanie użytkowników.** Osobne doświadczenie przewiduje następny jawny werdykt demona OpenSSH z najwyżej czterech wcześniejszych typów wiadomości. W ostatnich pięciu dniach z wpisami rozpoznało 49 854 z 49 884 odrzuceń i 75 z 80 akceptacji. Wcześniejsze komunikaty PAM mogą już sygnalizować błąd. Badanie mierzy wynik pojedynczej próby uwierzytelnienia na tym serwerze.
 
-[Raport i kwalifikacja R01–R15](docs/wyniki.md) · [Odtworzenie pierwszego cyklu](docs/historia.md) · [Pierwotny protokół L1](PROTOKOL.md) · [Protokół OpenSSH](docs/protokol-ssh.md) · [Protokół L2](docs/protokol-l2.md) · [Decyzje i oddzielne klucze ocen](evidence/)
+[Raport i kwalifikacja R01–R15](docs/wyniki.md) · [Kontrola z czystego klonu](docs/odtworzenie.md) · [Odtworzenie pierwszego cyklu](docs/historia.md) · [Pierwotny protokół L1](PROTOKOL.md) · [Protokół OpenSSH](docs/protokol-ssh.md) · [Protokół L2](docs/protokol-l2.md) · [Decyzje i oddzielne klucze ocen](evidence/)
 
 ## Sprawdzenie i odtworzenie badania
 
