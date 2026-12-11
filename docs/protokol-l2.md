@@ -1,0 +1,5 @@
+# L2. Wcześniejszy odczyt względem samej głowy 24
+
+Po ocenie L1 na TEST okazało się, że głowa 24 w HDFS pracuje znacznie lepiej niż pełna większość. Po obejrzeniu tego wyniku deklarujemy dodatkową próbę mechanizmu zachowującego werdykt silniejszego odniesienia HDFS. Wagi, próg i wszystkie trzy zestawy jednostek pozostają zamrożone. Ponowne użycie TEST czyni L2 próbą rozwojową. Punktami sprawdzeń będą 4, 8, 12, 16, 20 i 23 wpisy. Po 24 wpisach albo po końcu strumienia głowa oblicza zwykłą decyzję. Nowych modeli nie uczymy.
+
+Obliczamy z prefiksu przedział każdej możliwej cechy w horyzoncie 24. Dopuszczamy dowolne kolejne typy operacji, odstępy czasu i zakończenie jednostki. Przenosimy przedziały przez ustalone regresje i przez drzewo. Wolno zakończyć wcześniej tylko wtedy, gdy wszystkie osiągalne liście są po tej samej stronie progu. Rozliczamy naruszenia względem głowy 24 osobno w obu klasach, liczbę wydanych przez dostawcę zdarzeń i zgodność diagnozy z etykietą źródła. Nawet przy zerowej redukcji lub niespełnieniu wymagań publikujemy wynik. Pierwszą próbę większościową L1 zachowujemy jako porównanie.
