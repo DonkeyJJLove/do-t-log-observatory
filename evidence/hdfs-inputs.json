@@ -1,0 +1,16 @@
+{
+  "archive": "04f919f2185821f23f045dca611a7586429bdabc601bd7b43f30005f8e289b01",
+  "audit": {
+    "boundary_purged": 16859,
+    "raw_lines": 11175629,
+    "routed_lines": 1389527,
+    "sampled_keys": 71552
+  },
+  "roles": {
+    "purged": 16859,
+    "test": 14312,
+    "train": 33979,
+    "tune": 6402
+  },
+  "units": 71552
+}

@@ -1,0 +1,28 @@
+{
+  "available": 120048,
+  "certificates": 86,
+  "class_n": [
+    4583,
+    419
+  ],
+  "disagreed": [
+    0,
+    0
+  ],
+  "reads": 119440,
+  "reference": "frozen head at 24 or EOF",
+  "saved": 608,
+  "score": {
+    "ber": 0.46407627649552646,
+    "fn": 359,
+    "fnr": 0.8568019093078759,
+    "fp": 327,
+    "fpr": 0.07135064368317696,
+    "n": 5002,
+    "sensitivity": 0.14319809069212408,
+    "tn": 4256,
+    "tp": 60
+  },
+  "sealed": "b52906dbc4facce2585ae6942e63521a68b2648926228149eb9d4a8663de48fa",
+  "units_saving": 86
+}

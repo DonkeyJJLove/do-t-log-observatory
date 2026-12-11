@@ -1,0 +1,98 @@
+{
+  "candidates": [
+    {
+      "ber": 0.3048667042271064,
+      "family": "direct",
+      "fnr": 0.6054421768707483,
+      "fpr": 0.004291231583464454,
+      "threshold": 0.1
+    },
+    {
+      "ber": 0.3048667042271064,
+      "family": "direct",
+      "fnr": 0.6054421768707483,
+      "fpr": 0.004291231583464454,
+      "threshold": 0.25
+    },
+    {
+      "ber": 0.30705221582267583,
+      "family": "direct",
+      "fnr": 0.6122448979591837,
+      "fpr": 0.0018595336861679302,
+      "threshold": 0.5
+    },
+    {
+      "ber": 0.30690917476989366,
+      "family": "direct",
+      "fnr": 0.6122448979591837,
+      "fpr": 0.0015734515806036333,
+      "threshold": 0.75
+    },
+    {
+      "ber": 0.31469737086652716,
+      "family": "direct",
+      "fnr": 0.6292517006802721,
+      "fpr": 0.00014304105278214847,
+      "threshold": 0.9
+    },
+    {
+      "ber": 0.30005074551634414,
+      "family": "cycle",
+      "fnr": 0.5952380952380952,
+      "fpr": 0.004863395794593048,
+      "threshold": 0.1
+    },
+    {
+      "ber": 0.30493822475349747,
+      "family": "cycle",
+      "fnr": 0.6054421768707483,
+      "fpr": 0.004434272636246603,
+      "threshold": 0.25
+    },
+    {
+      "ber": 0.3084668139892204,
+      "family": "cycle",
+      "fnr": 0.6156462585034014,
+      "fpr": 0.0012873694750393362,
+      "threshold": 0.5
+    },
+    {
+      "ber": 0.3083237729364382,
+      "family": "cycle",
+      "fnr": 0.6156462585034014,
+      "fpr": 0.0010012873694750393,
+      "threshold": 0.75
+    },
+    {
+      "ber": 0.31306821112080935,
+      "family": "cycle",
+      "fnr": 0.6258503401360545,
+      "fpr": 0.00028608210556429694,
+      "threshold": 0.9
+    }
+  ],
+  "fit": 18613,
+  "model": "bgl-cycle.json",
+  "observers": {
+    "cycle": "977a5a0d69a6d60cdcb7200a26d89b30bb52a694fef900d37714bcb84641f50c",
+    "direct": "3bd5f2f312b5006aaf2d3ef19d96b0a33625e177d313ff13e931264ec5463037"
+  },
+  "ref": 18614,
+  "selected": {
+    "ber": 0.30005074551634414,
+    "family": "cycle",
+    "fnr": 0.5952380952380952,
+    "fpr": 0.004863395794593048,
+    "threshold": 0.1
+  },
+  "sha256": "977a5a0d69a6d60cdcb7200a26d89b30bb52a694fef900d37714bcb84641f50c",
+  "source_sha": {
+    "PROTOKOL.md": "0abe194f0988c1d0f37fb3b84653c17de05a09c214813eaecc9d7ffab3c09224",
+    "events.py": "2b6be7039545f44ee0bc9aac6b3a07b6a6304aaa22672df5796bee5d64e8de3a",
+    "observer.py": "821d0249ff82d16b9d7097175442a4f54dbaa184743d0e44fbcf4a0242460cca",
+    "prepare.py": "80d16dad9affcdd63d2b71144d942a590021284bb293e22dca89471e310e3261",
+    "sources.json": "3fa2fe5fcfb199b6fa0c83fcc4b752204842799561d2d564b9b42bd18d1d9110",
+    "train.py": "abd961b9c11354025e45ee409201e268a3c0c2c7ad30e37086405c24f85f1653"
+  },
+  "tune": 7285
+}

@@ -1,0 +1,129 @@
+{
+  "hdfs": {
+    "archived_counts": {
+      "certifiedSaved": 47970,
+      "disagreement": [
+        0,
+        0
+      ],
+      "earlyTruth": [
+        16149,
+        6181
+      ],
+      "fn": 4290,
+      "fp": 4271,
+      "horizonEvents": 490755,
+      "n": 26675,
+      "tn": 16093,
+      "totalEvents": 526075,
+      "tp": 2021,
+      "truncation": 35320
+    },
+    "development_counts_match": true,
+    "distinct_patterns": 325,
+    "exact_split": false,
+    "horizon": 20,
+    "input_events": 772348,
+    "input_sequences": 41693,
+    "result": {
+      "certifiedSaved": 47970,
+      "disagreement": [
+        0,
+        0
+      ],
+      "earlyTruth": [
+        16149,
+        6181
+      ],
+      "fn": 4290,
+      "fp": 4271,
+      "horizonEvents": 490755,
+      "n": 26675,
+      "tn": 16093,
+      "totalEvents": 526075,
+      "tp": 2021,
+      "truncation": 35320
+    },
+    "source_sha256": {
+      "hdfs_test_abnormal": "6ea26ac4e4f88d41a6d5249a7d4149e8a662987b2f78474850b4334d9a5f46a1",
+      "hdfs_test_normal": "01209f7318ca379852ed7c2d904c8befd2d5e234dbe14ac37ae537b4724dc8f3",
+      "hdfs_train": "43285406580aaadf5b78c9d3a1b7d65eb7c9376550640ae99e1bf1689125e8d2"
+    },
+    "split_differences": [
+      {
+        "actual": [
+          0,
+          0
+        ],
+        "archived": [
+          0,
+          1
+        ],
+        "role": 0,
+        "signature": "LtDMARDccA"
+      }
+    ],
+    "unassigned": [
+      {
+        "events": 39,
+        "label": 1,
+        "line": 2353,
+        "signature": "LtDMAWDcsA",
+        "source": "hdfs_test_abnormal"
+      }
+    ]
+  },
+  "openstack": {
+    "archived_counts": {
+      "certifiedSaved": 4021,
+      "disagreement": [
+        0,
+        0
+      ],
+      "earlyTruth": [
+        1877,
+        68
+      ],
+      "fn": 2,
+      "fp": 5,
+      "horizonEvents": 32315,
+      "n": 2039,
+      "tn": 1877,
+      "totalEvents": 40514,
+      "tp": 155,
+      "truncation": 8199
+    },
+    "development_counts_match": true,
+    "distinct_patterns": 134,
+    "exact_split": true,
+    "horizon": 16,
+    "input_events": 115007,
+    "input_sequences": 5596,
+    "result": {
+      "certifiedSaved": 4021,
+      "disagreement": [
+        0,
+        0
+      ],
+      "earlyTruth": [
+        1877,
+        68
+      ],
+      "fn": 2,
+      "fp": 5,
+      "horizonEvents": 32315,
+      "n": 2039,
+      "tn": 1877,
+      "totalEvents": 40514,
+      "tp": 155,
+      "truncation": 8199
+    },
+    "source_sha256": {
+      "openstack_test_abnormal": "031f6dfc48fe54ab596b4cb84f556b5f96b2c3803aabd2d6389e754577d72666",
+      "openstack_test_normal": "9fd7c4dc982879a62dfe96e3eacb88f9ca58f60bf63e840e9db127302447c000",
+      "openstack_train": "882fde5f9ee88fc6c04bda5d16cb181b501918698915ace1a657d50036ffd518"
+    },
+    "split_differences": [],
+    "unassigned": []
+  }
+}

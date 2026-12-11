@@ -1,0 +1,98 @@
+{
+  "candidates": [
+    {
+      "ber": 0.11508418122918282,
+      "family": "direct",
+      "fnr": 0.22857142857142856,
+      "fpr": 0.0015969338869370809,
+      "threshold": 0.1
+    },
+    {
+      "ber": 0.12873112196012226,
+      "family": "direct",
+      "fnr": 0.2571428571428571,
+      "fpr": 0.00031938677738741617,
+      "threshold": 0.25
+    },
+    {
+      "ber": 0.14285714285714285,
+      "family": "direct",
+      "fnr": 0.2857142857142857,
+      "fpr": 0.0,
+      "threshold": 0.5
+    },
+    {
+      "ber": 0.14285714285714285,
+      "family": "direct",
+      "fnr": 0.2857142857142857,
+      "fpr": 0.0,
+      "threshold": 0.75
+    },
+    {
+      "ber": 0.14285714285714285,
+      "family": "direct",
+      "fnr": 0.2857142857142857,
+      "fpr": 0.0,
+      "threshold": 0.9
+    },
+    {
+      "ber": 0.10039923347173428,
+      "family": "cycle",
+      "fnr": 0.2,
+      "fpr": 0.0007984669434685404,
+      "threshold": 0.1
+    },
+    {
+      "ber": 0.11793698955148971,
+      "family": "cycle",
+      "fnr": 0.2357142857142857,
+      "fpr": 0.00015969338869370808,
+      "threshold": 0.25
+    },
+    {
+      "ber": 0.1392857142857143,
+      "family": "cycle",
+      "fnr": 0.2785714285714286,
+      "fpr": 0.0,
+      "threshold": 0.5
+    },
+    {
+      "ber": 0.1392857142857143,
+      "family": "cycle",
+      "fnr": 0.2785714285714286,
+      "fpr": 0.0,
+      "threshold": 0.75
+    },
+    {
+      "ber": 0.1392857142857143,
+      "family": "cycle",
+      "fnr": 0.2785714285714286,
+      "fpr": 0.0,
+      "threshold": 0.9
+    }
+  ],
+  "fit": 16989,
+  "model": "hdfs-cycle.json",
+  "observers": {
+    "cycle": "f42cbd890520c3750d34dadf3d3a8c626defc5360dd7a6912c2acf92fe1a06a0",
+    "direct": "cfddb48a5e8fecf0e598f2ee536750bae4766e4f92bf1131113cf6b0ad8ea620"
+  },
+  "ref": 16990,
+  "selected": {
+    "ber": 0.10039923347173428,
+    "family": "cycle",
+    "fnr": 0.2,
+    "fpr": 0.0007984669434685404,
+    "threshold": 0.1
+  },
+  "sha256": "f42cbd890520c3750d34dadf3d3a8c626defc5360dd7a6912c2acf92fe1a06a0",
+  "source_sha": {
+    "PROTOKOL.md": "0abe194f0988c1d0f37fb3b84653c17de05a09c214813eaecc9d7ffab3c09224",
+    "events.py": "2b6be7039545f44ee0bc9aac6b3a07b6a6304aaa22672df5796bee5d64e8de3a",
+    "observer.py": "821d0249ff82d16b9d7097175442a4f54dbaa184743d0e44fbcf4a0242460cca",
+    "prepare.py": "80d16dad9affcdd63d2b71144d942a590021284bb293e22dca89471e310e3261",
+    "sources.json": "3fa2fe5fcfb199b6fa0c83fcc4b752204842799561d2d564b9b42bd18d1d9110",
+    "train.py": "abd961b9c11354025e45ee409201e268a3c0c2c7ad30e37086405c24f85f1653"
+  },
+  "tune": 6402
+}

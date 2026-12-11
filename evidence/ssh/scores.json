@@ -1,0 +1,53 @@
+{
+  "archive": "296610a35773f58b7c295e5407fc5ccdf48beb3c544fc14a6309addf904a2712",
+  "audit": {
+    "all_days": 25,
+    "raw_lines": 655147
+  },
+  "baseline": {
+    "ber": 0.5,
+    "fn": 0,
+    "fnr": 0.0,
+    "fp": 80,
+    "fpr": 1.0,
+    "n": 49964,
+    "sensitivity": 1.0,
+    "tn": 0,
+    "tp": 49884
+  },
+  "explicit_outcomes": 161234,
+  "failed_by_role": [
+    72655,
+    38513,
+    49884
+  ],
+  "key_sha": "0bc626e346da5c322f8479b7e7afbc0a15dfdddd628347cd54bc65a4599d6b95",
+  "no_tuning_both_classes": false,
+  "role_days": [
+    15,
+    5,
+    5
+  ],
+  "role_n": [
+    72743,
+    38527,
+    49964
+  ],
+  "score": {
+    "ber": 0.031550697618474864,
+    "fn": 30,
+    "fnr": 0.0006013952369497233,
+    "fp": 5,
+    "fpr": 0.0625,
+    "n": 49964,
+    "sensitivity": 0.9993986047630503,
+    "tn": 75,
+    "tp": 49854
+  },
+  "sealed": "4e9ea8445d4fb0fd8097246ef32fcdb14a86c01da1efca7569354d71ee318452",
+  "source": "https://zenodo.org/records/8196385/files/SSH.tar.gz?download=1",
+  "test_nonempty": 49859,
+  "test_prefixes_with_both_labels": 1,
+  "threshold": 0.25,
+  "upper_correct_fixed_prefix": 49934
+}

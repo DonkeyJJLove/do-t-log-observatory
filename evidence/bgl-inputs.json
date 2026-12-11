@@ -1,0 +1,15 @@
+{
+  "archive": "d67fd82a711aea0157a9b83175892c6ee60e384a2ddf5bc51f39118453816da8",
+  "audit": {
+    "all_full_windows": 197723,
+    "incomplete_tail_lines": 2611,
+    "raw_lines": 4747963
+  },
+  "roles": {
+    "purged": 0,
+    "test": 5002,
+    "train": 37227,
+    "tune": 7285
+  },
+  "units": 49514
+}

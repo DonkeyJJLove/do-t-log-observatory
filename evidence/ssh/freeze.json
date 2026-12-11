@@ -1,0 +1,87 @@
+{
+  "archive": "296610a35773f58b7c295e5407fc5ccdf48beb3c544fc14a6309addf904a2712",
+  "code": "dda1d130383418f795b3777f5ce529b8e556551bac6caaa87af0473ade0b715f",
+  "prior": 0.9987902616059278,
+  "states": [
+    {
+      "failed": 21,
+      "n": 108,
+      "signature": []
+    },
+    {
+      "failed": 54,
+      "n": 54,
+      "signature": [
+        0,
+        2
+      ]
+    },
+    {
+      "failed": 221,
+      "n": 221,
+      "signature": [
+        1,
+        1
+      ]
+    },
+    {
+      "failed": 8007,
+      "n": 8007,
+      "signature": [
+        1,
+        1,
+        8,
+        2
+      ]
+    },
+    {
+      "failed": 60442,
+      "n": 60442,
+      "signature": [
+        2
+      ]
+    },
+    {
+      "failed": 0,
+      "n": 1,
+      "signature": [
+        3
+      ]
+    },
+    {
+      "failed": 2,
+      "n": 2,
+      "signature": [
+        3,
+        1,
+        1
+      ]
+    },
+    {
+      "failed": 1015,
+      "n": 1015,
+      "signature": [
+        3,
+        2
+      ]
+    },
+    {
+      "failed": 2800,
+      "n": 2800,
+      "signature": [
+        8
+      ]
+    },
+    {
+      "failed": 93,
+      "n": 93,
+      "signature": [
+        8,
+        2
+      ]
+    }
+  ],
+  "threshold": 0.25,
+  "train": 72743,
+  "tune": 38527
+}

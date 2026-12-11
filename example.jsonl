@@ -1,0 +1,4 @@
+{"time_ms":0,"message":"Starting local batch"}
+{"time_ms":10,"message":"Receiving block in queue"}
+{"time_ms":30,"message":"Write completed"}
+{"time_ms":100,"message":"Closing stream"}

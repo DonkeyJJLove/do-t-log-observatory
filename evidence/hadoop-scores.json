@@ -1,0 +1,147 @@
+{
+  "base": "hdfs",
+  "cohorts": {
+    "PageRank": {
+      "ber": 0.5,
+      "fn": 0,
+      "fnr": 0.0,
+      "fp": 8,
+      "fpr": 1.0,
+      "n": 30,
+      "sensitivity": 1.0,
+      "tn": 0,
+      "tp": 22
+    },
+    "WordCount": {
+      "ber": 0.5,
+      "fn": 0,
+      "fnr": 0.0,
+      "fp": 3,
+      "fpr": 1.0,
+      "n": 25,
+      "sensitivity": 1.0,
+      "tn": 0,
+      "tp": 22
+    }
+  },
+  "coverage": 1.0,
+  "early_routes": 55,
+  "full_reads": 1320,
+  "key": "3f2d48d1a61c145e51b324a5d7d385fc256f9cc31249cb39b53f7227882fe607",
+  "majority_normal_baseline": {
+    "ber": 0.5,
+    "fn": 44,
+    "fnr": 1.0,
+    "fp": 0,
+    "fpr": 0.0,
+    "n": 55,
+    "sensitivity": 0.0,
+    "tn": 11,
+    "tp": 0
+  },
+  "reads_saved": 880,
+  "relabelled_test_units": 3,
+  "revised_labels": {
+    "ber": 0.5,
+    "fn": 0,
+    "fnr": 0.0,
+    "fp": 12,
+    "fpr": 1.0,
+    "n": 55,
+    "sensitivity": 1.0,
+    "tn": 0,
+    "tp": 43
+  },
+  "scores": {
+    "alternative": {
+      "ber": 0.5,
+      "fn": 0,
+      "fnr": 0.0,
+      "fp": 11,
+      "fpr": 1.0,
+      "n": 55,
+      "sensitivity": 1.0,
+      "tn": 0,
+      "tp": 44
+    },
+    "decision": {
+      "ber": 0.5,
+      "fn": 0,
+      "fnr": 0.0,
+      "fp": 11,
+      "fpr": 1.0,
+      "n": 55,
+      "sensitivity": 1.0,
+      "tn": 0,
+      "tp": 44
+    },
+    "drop_fifth": {
+      "ber": 0.5,
+      "fn": 0,
+      "fnr": 0.0,
+      "fp": 11,
+      "fpr": 1.0,
+      "n": 55,
+      "sensitivity": 1.0,
+      "tn": 0,
+      "tp": 44
+    },
+    "full": {
+      "ber": 0.5,
+      "fn": 0,
+      "fnr": 0.0,
+      "fp": 11,
+      "fpr": 1.0,
+      "n": 55,
+      "sensitivity": 1.0,
+      "tn": 0,
+      "tp": 44
+    },
+    "preservation_class_0": {
+      "disagree": 0,
+      "n": 11
+    },
+    "preservation_class_1": {
+      "disagree": 0,
+      "n": 44
+    },
+    "v24": {
+      "ber": 0.5,
+      "fn": 44,
+      "fnr": 1.0,
+      "fp": 0,
+      "fpr": 0.0,
+      "n": 55,
+      "sensitivity": 0.0,
+      "tn": 11,
+      "tp": 0
+    },
+    "v4": {
+      "ber": 0.5,
+      "fn": 0,
+      "fnr": 0.0,
+      "fp": 11,
+      "fpr": 1.0,
+      "n": 55,
+      "sensitivity": 1.0,
+      "tn": 0,
+      "tp": 44
+    },
+    "v8": {
+      "ber": 0.5,
+      "fn": 0,
+      "fnr": 0.0,
+      "fp": 11,
+      "fpr": 1.0,
+      "n": 55,
+      "sensitivity": 1.0,
+      "tn": 0,
+      "tp": 44
+    }
+  },
+  "seal": "f5c8dbe9e6f8f802d4de557a2d09113bd0e2a191983c97f74412f73ffde7b721",
+  "selected": "cycle",
+  "site": "hadoop",
+  "supplier_reads": 440,
+  "units_with_savings": 55
+}

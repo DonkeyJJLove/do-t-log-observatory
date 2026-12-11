@@ -1,0 +1,7 @@
+{
+  "method": "ordered single processed trace; iterator, feature extraction and inference; excludes raw archive decoding and producer latency",
+  "n": 5002,
+  "p50": 0.336534,
+  "p99": 0.5675625899999999,
+  "unit": "ms"
+}

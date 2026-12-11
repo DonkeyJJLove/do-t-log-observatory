@@ -1,0 +1,5 @@
+{
+  "hdfs": {"file":"HDFS_v1.zip", "url":"https://zenodo.org/records/8196385/files/HDFS_v1.zip?download=1", "sha256":"04f919f2185821f23f045dca611a7586429bdabc601bd7b43f30005f8e289b01"},
+  "bgl": {"file":"BGL.zip", "url":"https://zenodo.org/records/8196385/files/BGL.zip?download=1", "sha256":"d67fd82a711aea0157a9b83175892c6ee60e384a2ddf5bc51f39118453816da8"},
+  "hadoop": {"file":"Hadoop.zip", "url":"https://zenodo.org/records/8196385/files/Hadoop.zip?download=1", "sha256":"79e63c6521e90ae164754a29d13e04e0c6c5e782490a7fe1e2b124f4f5737ced"}
+}

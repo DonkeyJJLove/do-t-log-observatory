@@ -1,2 +1,49 @@
-# do-t-log-observatory
-DO-T dla logów systemowych. Odtwarzalne badanie anomalii, stabilności decyzji i kosztu warunkowego odczytu na rzeczywistych dziennikach.
+# DO-T dla logów systemowych i uwierzytelniania
+
+Czy można przestać czytać log i zachować poprawną decyzję? Repozytorium odtwarza początek projektu DO-T na uporządkowanych sekwencjach HDFS i OpenStack, a następnie sprawdza jego założenia na oryginalnych dziennikach HDFS, Blue Gene/L, Hadoop MapReduce i OpenSSH. Zbudowaliśmy obserwator, który widzi kolejne wpisy i może przestać o nie prosić. Liczymy osobno zgodność z pełnym modelem, poprawność wobec etykiety źródłowej oraz faktycznie pominięte odczyty.
+
+**Wynik głównej próby.** Na 14 312 późniejszych blokach HDFS pełny model z horyzontem 24 wpisów znalazł 221 z 221 oznaczonych anomalii. Wśród 14 091 prawidłowych bloków zgłosił 103 fałszywe alarmy (0,73%). Reguła zachowująca decyzję tego modelu potrzebowała wszystkich 219 037 dostępnych odczytów. Wcześniejszy wariant głosujący oszczędził 46,31% odczytów i przeoczył 59 anomalii. Na niezależnym Hadoop przeniesiony model HDFS z horyzontem 24 przeoczył wszystkie 44 aplikacje uruchomione w scenariuszu awarii.
+
+**Logowanie użytkowników.** Osobne doświadczenie przewiduje następny jawny werdykt demona OpenSSH z najwyżej czterech wcześniejszych typów wiadomości. W ostatnich pięciu dniach z wpisami rozpoznało 49 854 z 49 884 odrzuceń i 75 z 80 akceptacji. Wcześniejsze komunikaty PAM mogą już sygnalizować błąd. Badanie mierzy wynik pojedynczej próby uwierzytelnienia na tym serwerze.
+
+[Raport i kwalifikacja R01–R15](docs/wyniki.md) · [Odtworzenie pierwszego cyklu](docs/historia.md) · [Pierwotny protokół L1](PROTOKOL.md) · [Protokół OpenSSH](docs/protokol-ssh.md) · [Protokół L2](docs/protokol-l2.md) · [Decyzje i oddzielne klucze ocen](evidence/)
+
+## Sprawdzenie i odtworzenie badania
+
+Do skontrolowania opublikowanych wyników wystarczy Python 3.12. Audyt sprawdza sumy SHA-256, przelicza tablice pomyłek z dwóch oddzielnych dzienników i porównuje decyzje pełne ze skróconymi.
+
+```bash
+git clone https://github.com/DonkeyJJLove/do-t-log-observatory.git
+cd do-t-log-observatory
+python3.12 verify.py
+```
+
+Aby ponowić badanie od źródeł, potrzebne są Python 3.12, curl i dostęp do publicznych archiwów. Skrypt zweryfikuje bajty pobrane do pamięci podręcznej, odtworzy podziały, a z opcją `--refit` także wytrenuje drzewa i porówna sześć zapisanych plików modelu z rejestracją sprzed oceny. Odtworzenie cyklu 1 używa historycznych wag. Podaj nowy katalog wyników dla każdego przebiegu.
+
+```bash
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest -v
+python reproduce.py --cache data --out runs/reprodukcja --refit
+```
+
+Pomijając `--refit`, oceniasz te same dane zamrożonymi wagami. Historyczne sygnatury i przypisania mają osobny audyt. Wyniki pojedynczych decyzji i metryk są deterministyczne na użytym środowisku. Czas obliczeń zależy od maszyny. Bitowe porównanie ponownie uczonych wag jest wrażliwe również na wersję biblioteki algebry liniowej.
+
+## Użycie na własnych logach
+
+Dla HDFS albo Blue Gene/L podaj jedną już wydzieloną jednostkę jako JSONL w kolejności zdarzeń. Każdy wiersz ma całkowity `time_ms` oraz tekst `message`. Plik przykładowy jest syntetyczny i służy wyłącznie do sprawdzenia interfejsu. Wynik zawiera decyzję (1 oznacza anomalię), liczbę odczytanych wpisów oraz informację, czy uzyskano wcześniejszy certyfikat. Model pracuje do 24 wpisów lub do końca jednostki.
+
+```bash
+python infer.py --site hdfs --input example.jsonl
+```
+
+Dla OpenSSH przekaż treści maksymalnie czterech wcześniejszych wiadomości tego samego hosta i procesu w niezamkniętej próbie. W badaniu kontekst resetujemy po werdykcie, zakończeniu połączenia, zmianie dnia i przerwie ponad 60 sekund. Poniższe wejście reprezentuje próbę bez kontekstu. Wynik zawiera prognozę i liczbę takich prefiksów w treningu.
+
+```bash
+echo '[]' | python infer_ssh.py
+```
+
+## Pochodzenie danych
+
+Surowe dzienniki pobieramy od wydawców. Publikujemy skróty, kod przetwarzania, modele i pozbawione treści źródłowych rejestry ocen. HDFS LogDeep i HDFS v1 to powiązane dane. OpenStack, BGL, Hadoop i OpenSSH opisują inne systemy, a ich etykiety mają odmienne znaczenie. Poprzednie repozytorium dotyczy czujników i przecieków. [Loghub](https://github.com/logpai/loghub) · [Archiwa Loghub na Zenodo](https://zenodo.org/records/8196385) · [AIT, dane i analiza sekwencji](https://github.com/ait-aecid/anomaly-detection-log-datasets/tree/5296693689e855576689ee0b98ea497bf7d8f513) · [DO-T dla czujników](https://github.com/DonkeyJJLove/do-t-semantic-cyclometer)
