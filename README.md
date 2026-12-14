@@ -8,6 +8,14 @@ Czy można przestać czytać log i zachować poprawną decyzję? Repozytorium od
 
 [Raport i kwalifikacja R01–R15](docs/wyniki.md) · [Kontrola z czystego klonu](docs/odtworzenie.md) · [Odtworzenie pierwszego cyklu](docs/historia.md) · [Pierwotny protokół L1](PROTOKOL.md) · [Protokół OpenSSH](docs/protokol-ssh.md) · [Protokół L2](docs/protokol-l2.md) · [Decyzje i oddzielne klucze ocen](evidence/)
 
+## Wspólna metodyka projektowania obserwowalności
+
+[Inżynieria predykcyjnej obserwowalności](https://github.com/DonkeyJJLove/writeups/tree/master/badania/predictive-observability) jest wspólną metodyką dla AI Observability Cyclometer, DO-T Log Observatory i DO-T Semantic Cyclometer. Prowadzi od pytań operacyjnych i brakujących rozróżnień, przez dobór pomiarów i budowę metastruktury, do porównania jakości oraz całkowitego kosztu obserwacji.
+
+Rolą tego repozytorium jest sprawdzanie granic redukcji na zastanej telemetrii systemowej. Badania oddzielają zachowanie decyzji pełnego obserwatora, poprawność wobec etykiet źródłowych i liczbę rzeczywiście pominiętych odczytów. Doświadczenie OpenSSH dotyczy osobno prognozowania następnego jawnego werdyktu uwierzytelnienia. Wyniki tych zadań są materiałem do kwalifikowania określonych sposobów obserwacji; każdy zachowuje własne źródło prawdy, horyzont i mianownik oceny.
+
+Wspólna metodyka wyznacza dalszy proces projektowania. Aktualny zakres implementacji, wyniki negatywne i granice kwalifikacji opisują [raport R01–R15](docs/wyniki.md), [protokół L2](docs/protokol-l2.md) i [protokół OpenSSH](docs/protokol-ssh.md).
+
 ## Sprawdzenie i odtworzenie badania
 
 Do skontrolowania opublikowanych wyników wystarczy Python 3.12. Audyt sprawdza sumy SHA-256, przelicza tablice pomyłek z dwóch oddzielnych dzienników i porównuje decyzje pełne ze skróconymi.
