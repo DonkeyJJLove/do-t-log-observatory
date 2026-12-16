@@ -16,6 +16,8 @@ Rolą tego repozytorium jest sprawdzanie granic redukcji na zastanej telemetrii 
 
 Wspólna metodyka wyznacza dalszy proces projektowania. Aktualny zakres implementacji, wyniki negatywne i granice kwalifikacji opisują [raport R01–R15](docs/wyniki.md), [protokół L2](docs/protokol-l2.md) i [protokół OpenSSH](docs/protokol-ssh.md).
 
+**Co oznacza brak wpisu?** [Studium MOON ŁOŚ 16.0.3 DEV](https://github.com/DonkeyJJLove/writeups/blob/6aa64144911dbd9f4137e67bf0a5edaaf8ccc875/badania/predictive-observability/MOON-LOS-16.0.3-DEV.md) pozwala porównać pełny odczyt z zerem zdarzeń i utratę dostępu do kanału. W eksperymencie redukcji logów trzeba wydzielić jeszcze trzeci stan, czyli odczyt świadomie pominięty przez badaną metodę. Jako oszczędność można policzyć tylko pominięcie, dla którego potwierdzono dostępność danych w przebiegu referencyjnym. Takie rozróżnienie nie zmienia opublikowanych wyników R01–R15.
+
 ## Sprawdzenie i odtworzenie badania
 
 Do skontrolowania opublikowanych wyników wystarczy Python 3.12. Audyt sprawdza sumy SHA-256, przelicza tablice pomyłek z dwóch oddzielnych dzienników i porównuje decyzje pełne ze skróconymi.
