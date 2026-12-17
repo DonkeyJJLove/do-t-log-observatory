@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
-from r21_hdfs_probability_gate import confusion,route,tune_margin
+from r21_hdfs_probability_gate import confusion,matched_random_extension,route,tune_margin
 
 class ProbabilityGateTests(unittest.TestCase):
     def test_disagreement_always_requests_full_window_and_uses_actual_cost(self):
@@ -28,5 +28,14 @@ class ProbabilityGateTests(unittest.TestCase):
         p4=np.array([.1,.1,.1,.1]);p8=p4.copy();p24=p4.copy()
         selected=tune_margin(y,p4,p8,p24,np.array([8]*4),np.array([24]*4),.5)
         self.assertIsNone(selected)
+
+    def test_matched_random_extension_is_reproducible_and_forces_disagreements(self):
+        y=np.array([0,1,1,0,1,0],dtype=bool)
+        p4=np.array([.1,.1,.9,.1,.9,.1]);p8=np.array([.1,.1,.9,.1,.1,.1]);p24=np.array([.1,.9,.9,.9,.9,.1])
+        args=(y,p4,p8,p24,np.array([8]*6),np.array([24]*6),.5,2/6)
+        first=matched_random_extension(*args,repeats=40,seed=3)
+        second=matched_random_extension(*args,repeats=40,seed=3)
+        self.assertEqual(first,second)
+        self.assertEqual(first["query_share"],2/6)
 
 if __name__=="__main__": unittest.main()
