@@ -1,0 +1,27 @@
+# R21 HDFS: bramka marginesu wczesnego odczytu
+
+## Pytanie badawcze
+
+Czy surowy wynik pewności zamrożonego obserwatora po 4 i 8 wpisach zawiera sygnał, który pozwala wybierać dodatkowe odczyty lepiej niż samo przedłużanie tylko wtedy, gdy głosy v4 i v8 są sprzeczne? Bramka zachowuje istniejące przedłużenie przy sprzeczności. Gdy głosy są zgodne, może również odczytać resztę okna do 24 wpisów, jeśli którykolwiek wczesny wynik znajduje się w wybranym marginesie progu.
+
+## Metoda
+
+Obserwator i próg pochodzą z `models/hdfs-freeze.json` i są kontrolowane skrótami zamrożenia. Kandydatów na margines wybiera się wyłącznie na części TUNE: siatka wyznaczona z kwantyli minimalnej odległości wyniku v4/v8 od zamrożonego progu. Wybierany jest wariant o najmniejszej średniej liczbie odczytów, który spełnia jednocześnie FPR ≤3%, FNR ≤10%, BER ≤10% i czułość ≥90% na TUNE. Po zamrożeniu tej jednej wartości skrypt ocenia ją na TEST. Wynik v24 jest używany do decyzji tylko wtedy, gdy bramka zleciła przedłużenie. Koszt liczy faktycznie dostępne wpisy, także gdy jednostka kończy się przed limitem 24.
+
+Wartości drzewa to częstości klas w liściach, nie skalibrowane prawdopodobieństwa. Margines jest tylko surową miarą odległości od progu. Nie należy interpretować go jako prawdopodobieństwa błędu ani kalibrowanej niepewności.
+
+## Ograniczenia i status
+
+Zbiór TEST HDFS został otwarty i wykorzystany w poprzedniej analizie granicy bramki. Dlatego niniejsze uruchomienie jest **post-hoc rozwojową diagnostyką**, a nie niezależnym R21 potwierdzeniem, prerejestrowanym testem ani dowodem przewagi. Wyniki służą wyłącznie ocenie, czy wczesny margines jest obiecującym sygnałem do przyszłej próby na nowym, zamrożonym zbiorze. Brak spełnienia bramek na TUNE albo brak oszczędności odczytów należy raportować jawnie.
+
+Skrypt nie zmienia opublikowanych progów, modeli ani historycznych wyników. Odtwarza surowe archiwum HDFS z kontrolą SHA-256, stosuje zapisany model i zapisuje pełny JSON wyniku. Nie używa MOON ani danych operacyjnych.
+
+## Odtworzenie
+
+```bash
+python -m pip install -r requirements.txt
+python -m unittest test_r21_probability_gate -v
+python r21_hdfs_probability_gate.py --cache data --workdir runs/r21-gate --output runs/r21-gate/result.json
+```
+
+Publiczny workflow GitHub Actions wykonuje to samo badanie na runnerze i zachowuje JSON jako artefakt `r21-hdfs-margin-gate`. Pobranie HDFS może zależeć od dostępności Zenodo. W raporcie należy zachować identyfikator uruchomienia workflow oraz skróty archiwum i obserwatora umieszczone w JSON.
