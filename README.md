@@ -65,3 +65,6 @@ Surowe dzienniki pobieramy od wydawców. Publikujemy skróty, kod przetwarzania,
 ## R20: koszt planowania a koszt całego toru
 
 W R20F cyklometr zachował decyzje i ślady silnego grupowanego planisty przy 46,87% mniejszym CPU w syntetycznym holdoucie. Osobny test rzeczywistego OpenTelemetry Collector Contrib v0.167.0 wykazał 30,65% oszczędności CPU analizy planowania, ale 3,15% CPU oraz 2,97% czasu ściennego całego przebiegu. Osiem sparowanych przypadków na dwóch izolowanych laboratoriach to wstępna kwalifikacja integracyjna, nie przewaga całego systemu. Pierwsza próba R20G zakończyła się błędem sesji i pozostaje wynikiem bez pomiaru. [Szczegóły i protokół dalszej falsyfikacji](https://github.com/DonkeyJJLove/writeups/blob/master/badania/predictive-observability/R20-wyniki-i-koncepcja-kontroli-czlowieka.md).
+
+
+**R21 development study.** [HDFS early-read margin gate](docs/r21-hdfs-margin-gate.md) tests whether the frozen observer’s raw early scores can guide additional reads. Its historical TEST is already open, so any result is post-hoc development evidence only.
