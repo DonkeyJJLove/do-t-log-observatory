@@ -41,6 +41,62 @@ def utility_features(p4,p8,model_threshold):
                             (p8>=model_threshold).astype(float),np.minimum(p4,p8),np.maximum(p4,p8)))
 
 
+def prefix_context_features(token,time,p4,p8,model_threshold,origin_ms):
+    """Early observable content, cadence and clock context through event eight."""
+    token=np.asarray(token)[:,:8]; time=np.asarray(time)[:,:8]
+    present=token>0; count=present.sum(axis=1)
+    code=np.maximum(token.astype(np.int64)-1,0)
+    action=code//128; symbol=code%32
+    actions=np.column_stack([((action==j)&present).sum(axis=1) for j in range(16)])/8.
+    symbols=np.column_stack([((symbol==j)&present).sum(axis=1) for j in range(32)])/8.
+    valid=present[:,1:]&present[:,:-1]
+    gaps=np.diff(time,axis=1)
+    gap_bin=np.searchsorted([0,1,10,100,1000,10000,60000,600000],gaps,side="left")
+    gap_hist=np.column_stack([((gap_bin==j)&valid).sum(axis=1) for j in range(9)])/7.
+    transition=(code[:,:-1]*31+code[:,1:])%32
+    transition_hist=np.column_stack([((transition==j)&valid).sum(axis=1) for j in range(32)])/7.
+    last=time[np.arange(len(time)),np.maximum(count-1,0)]
+    duration=np.maximum(0,last-time[:,0])
+    elapsed_hours=np.maximum(0,(time[:,0]-origin_ms)/3_600_000.)
+    clock_hour=((time[:,0]//3_600_000)%24)*2*np.pi/24
+    scalar=np.column_stack((count/8.,np.log1p(duration)/18.,np.log1p(elapsed_hours),
+                            np.sin(clock_hour),np.cos(clock_hour)))
+    return np.column_stack((utility_features(p4,p8,model_threshold),actions,symbols,
+                            transition_hist,gap_hist,scalar))
+
+
+def rank_value_audit(score,gain,shares=(.01,.05,.10)):
+    """Post-hoc ranking diagnostic against oracle action-value labels."""
+    score=np.asarray(score);gain=np.asarray(gain)
+    order=np.argsort(-score,kind="stable");total_benefits=int((gain>0).sum())
+    rows=[]
+    for share in shares:
+        k=max(1,int(np.ceil(float(share)*len(score))))
+        chosen=gain[order[:k]]
+        hits=int((chosen>0).sum());harm=int((chosen<0).sum())
+        rows.append({"query_share":float(k/len(score)),"queries":k,"beneficial":hits,"harmful":harm,
+                     "benefit_precision":hits/k,"benefit_recall":hits/total_benefits if total_benefits else None,
+                     "net_gain":hits-harm})
+    return {"status":"POST_HOC_LABEL_AWARE_RANKING_EVALUATION","total_beneficial":total_benefits,
+            "total_harmful":int((gain<0).sum()),"top_k":rows}
+
+
+def fit_value_ranker(features,gain):
+    """Estimate beneficial and harmful extension events separately, then rank net value."""
+    from sklearn.ensemble import RandomForestClassifier
+    gain=np.asarray(gain)
+    params=dict(n_estimators=300,max_depth=6,min_samples_leaf=40,max_features="sqrt",
+                class_weight="balanced_subsample",random_state=20261217,n_jobs=1)
+    benefit=RandomForestClassifier(**params).fit(features,(gain>0).astype(int))
+    harm=RandomForestClassifier(**params).fit(features,(gain<0).astype(int))
+    return benefit,harm,params
+
+
+def predict_net_value(models,features):
+    benefit,harm,_=models
+    return benefit.predict_proba(features)[:,1]-harm.predict_proba(features)[:,1]
+
+
 def route_utility(p4,p8,p24,base_reads,available,model_threshold,gain,cut):
     p4=np.asarray(p4);p8=np.asarray(p8);p24=np.asarray(p24)
     v4=p4>=model_threshold;v8=p8>=model_threshold;v24=p24>=model_threshold
@@ -193,6 +249,14 @@ def run(cache:Path, workdir:Path, output:Path):
         utility_score=utility_model.predict(x_t[split:])
         utility_chosen=tune_utility(y_t[split:],p4t[split:],p8t[split:],p24t[split:],
                                     reads_t[split:],avail_t[split:],threshold,utility_score)
+        origin_ms=int(time[roles==0,0].min())
+        x_context_t=prefix_context_features(token[tune_ix],time[tune_ix],p4t,p8t,threshold,origin_ms)
+        value_models=fit_value_ranker(x_context_t[:split],utility_target[:split])
+        value_score= predict_net_value(value_models,x_context_t[split:])
+        value_chosen=tune_utility(y_t[split:],p4t[split:],p8t[split:],p24t[split:],
+                                  reads_t[split:],avail_t[split:],threshold,value_score)
+        val_agree=(p4t[split:]>=threshold)==(p8t[split:]>=threshold)
+        value_rank_validation=rank_value_audit(value_score[val_agree],utility_target[split:][val_agree])
         result={"study":"R21-HDFS-MARGIN-GATE","status":"DEVELOPMENT_ONLY_HISTORICAL_TEST_PREVIOUSLY_OPENED",
                 "source_archive_sha256":json.loads((root/"sources.json").read_text())["hdfs"]["sha256"],
                 "observer_file_sha256":sha(model_path),"selected_observer":freeze["selected"],
@@ -201,7 +265,11 @@ def run(cache:Path, workdir:Path, output:Path):
                         "utility_model":{"train_n":split,"validation_n":int(len(tune_ix)-split),
                             "train_gain_counts":{str(v):int((utility_target[:split]==v).sum()) for v in (-1.,0.,1.)},
                             "tree":{"max_leaf_nodes":8,"min_samples_leaf":100,"random_state":20261217},
-                            "validation_gate":utility_chosen}},
+                            "validation_gate":utility_chosen},
+                        "context_value_ranker":{"train_n":split,"validation_n":int(len(tune_ix)-split),
+                            "feature_count":int(x_context_t.shape[1]),"target_counts":{str(v):int((utility_target[:split]==v).sum()) for v in (-1.,0.,1.)},
+                            "classifier":value_models[2],"validation_gate":value_chosen,
+                            "validation_value_ranking":value_rank_validation}},
                 "test":"NOT_EVALUATED_NO_TUNE_GATE"}
         if chosen is not None:
             p4e,p8e,p24e,avail_e=stage_arrays(test_ix); base_e,reads_e=baseline(test_ix)
@@ -227,7 +295,21 @@ def run(cache:Path, workdir:Path, output:Path):
                 "query_share":float(np.mean(queried)),"matched_random_extension":random_control,
                 "oracle_upper_bound":oracle,
                 "utility_gate":utility_test,
+                "context_value_gate":None,
                 "status":"POST_HOC_DEVELOPMENT_DIAGNOSTIC_NOT_INDEPENDENT_QUALIFICATION"}
+            if value_chosen is not None:
+                x_context_e=prefix_context_features(token[test_ix],time[test_ix],p4e,p8e,threshold,origin_ms)
+                value_score_test=predict_net_value(value_models,x_context_e)
+                pred_c,reads_c,query_c=route_utility(p4e,p8e,p24e,reads_e,avail_e,threshold,
+                                                      value_score_test,value_chosen["gain_cut"])
+                rand_c=matched_random_extension(y,p4e,p8e,p24e,reads_e,avail_e,threshold,float(np.mean(query_c)))
+                rand_c["gate_ber_beats_random_share"]=bool(confusion(y,pred_c)["ber"]<rand_c["ber_mean"])
+                gain_test=((p24e>=threshold)==y).astype(int)-((p8e>=threshold)==y).astype(int)
+                agree_e=(p4e>=threshold)==(p8e>=threshold)
+                result["test"]["context_value_gate"]={"metrics":confusion(y,pred_c),
+                    "mean_reads":float(np.mean(reads_c)),"query_share":float(np.mean(query_c)),
+                    "matched_random_extension":rand_c,
+                    "value_ranking":rank_value_audit(value_score_test[agree_e],gain_test[agree_e])}
     output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(json.dumps(result,sort_keys=True,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     print(json.dumps(result,sort_keys=True,separators=(",",":")),flush=True)
