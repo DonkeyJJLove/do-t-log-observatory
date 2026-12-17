@@ -5,7 +5,7 @@ import numpy as np
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
 from r21_hdfs_probability_gate import (confusion,matched_random_extension,route,
-    route_utility,tune_margin,utility_features)
+    oracle_extension_frontier,route_utility,tune_margin,utility_features)
 
 class ProbabilityGateTests(unittest.TestCase):
     def test_disagreement_always_requests_full_window_and_uses_actual_cost(self):
@@ -47,5 +47,14 @@ class ProbabilityGateTests(unittest.TestCase):
         self.assertEqual(q.tolist(),[False,True,False])
         self.assertEqual(d.tolist(),[False,False,False])
         self.assertEqual(r.tolist(),[8,20,8])
+
+    def test_oracle_frontier_is_explicitly_label_aware_and_reports_cost(self):
+        y=np.array([1,0],dtype=bool)
+        p4=np.array([.1,.9]);p8=np.array([.1,.1]);p24=np.array([.9,.1])
+        result=oracle_extension_frontier(y,p4,p8,p24,np.array([8,24]),np.array([24,24]),.5,(.5,1.))
+        self.assertEqual(result["status"],"LABEL_AWARE_ORACLE_UPPER_BOUND_NOT_DEPLOYABLE")
+        self.assertEqual(result["beneficial_agreeing_extensions"],1)
+        self.assertEqual(result["no_harm_query_all_beneficial"]["metrics"]["fn"],0)
+        self.assertEqual(result["frontier"][0]["queries"],1)
 
 if __name__=="__main__": unittest.main()
