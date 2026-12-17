@@ -10,6 +10,8 @@ Obserwator i próg pochodzą z `models/hdfs-freeze.json` i są kontrolowane skr�
 
 Wartości drzewa to częstości klas w liściach, nie skalibrowane prawdopodobieństwa. Margines jest tylko surową miarą odległości od progu. Nie należy interpretować go jako prawdopodobieństwa błędu ani kalibrowanej niepewności.
 
+Po wybraniu bramki na TUNE, diagnostyka TEST porównuje ją również z 1000 losowymi przydziałami tej samej liczby dodatkowych odczytów wśród przypadków, w których wczesne głosy są zgodne. Przypadki z niezgodnymi głosami są zawsze przedłużane w obu wariantach. Losowanie ma stałe ziarno i służy wyłącznie ocenie wartości informacyjnej selektora; nie zmienia bramki ani wyniku głównego.
+
 ## Ograniczenia i status
 
 Zbiór TEST HDFS został otwarty i wykorzystany w poprzedniej analizie granicy bramki. Dlatego niniejsze uruchomienie jest **post-hoc rozwojową diagnostyką**, a nie niezależnym R21 potwierdzeniem, prerejestrowanym testem ani dowodem przewagi. Wyniki służą wyłącznie ocenie, czy wczesny margines jest obiecującym sygnałem do przyszłej próby na nowym, zamrożonym zbiorze. Brak spełnienia bramek na TUNE albo brak oszczędności odczytów należy raportować jawnie.
