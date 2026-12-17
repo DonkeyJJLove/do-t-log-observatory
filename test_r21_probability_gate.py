@@ -7,7 +7,8 @@ sys.path.insert(0,str(ROOT))
 from r21_hdfs_probability_gate import (confusion,matched_random_extension,route,
     fit_value_ranker,oracle_extension_frontier,predict_net_value,
     evaluate_ranked_batches,prefix_context_features,rank_value_audit,ranked_gate_frontier,
-    route_ranked,route_ranked_batches,route_utility,tune_margin,tune_ranked_budget,utility_features)
+    route_ranked,route_ranked_batches,route_utility,tune_batch_budget,tune_margin,
+    tune_ranked_budget,utility_features)
 
 class ProbabilityGateTests(unittest.TestCase):
     def test_disagreement_always_requests_full_window_and_uses_actual_cost(self):
@@ -103,5 +104,13 @@ class ProbabilityGateTests(unittest.TestCase):
         self.assertEqual(query.tolist(),[True,False,False,True])
         self.assertEqual(wait.tolist(),[1000.,0.,1000.,0.])
         self.assertEqual(reads.tolist(),[24,8,8,24])
+
+    def test_batch_budget_must_pass_gates_at_every_tuned_size(self):
+        y=np.array([0,1,1,0,1,0],bool)
+        p4=np.array([.1,.1,.9,.1,.1,.1]);p8=np.array([.1]*6);p24=np.where(y,.9,.1)
+        result=tune_batch_budget(y,p4,p8,p24,np.array([8]*6),np.array([24]*6),.5,
+            np.array([0.,.9,.2,.3,.8,.1]),np.array([1,2,3,4,5,6])*1000,(2,3),np.linspace(.2,1.,9))
+        self.assertIsNotNone(result)
+        self.assertTrue(all(row["metrics"]["fnr"]<=.10 for row in result["validation_by_batch"]))
 
 if __name__=="__main__": unittest.main()
