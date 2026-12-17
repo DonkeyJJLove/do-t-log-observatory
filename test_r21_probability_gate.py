@@ -7,7 +7,7 @@ sys.path.insert(0,str(ROOT))
 from r21_hdfs_probability_gate import (confusion,matched_random_extension,route,
     fit_value_ranker,oracle_extension_frontier,predict_net_value,
     prefix_context_features,rank_value_audit,ranked_gate_frontier,
-    route_utility,tune_margin,utility_features)
+    route_ranked,route_utility,tune_margin,tune_ranked_budget,utility_features)
 
 class ProbabilityGateTests(unittest.TestCase):
     def test_disagreement_always_requests_full_window_and_uses_actual_cost(self):
@@ -84,5 +84,16 @@ class ProbabilityGateTests(unittest.TestCase):
         rows=ranked_gate_frontier(y,p4,p8,p24,np.array([8]*4),np.array([24]*4),.5,np.array([0.,1.,.2,.3]),(.5,1.))
         self.assertEqual(rows[0]["queries"],2)
         self.assertEqual(rows[1]["queries"],4)
+
+    def test_fixed_budget_is_selected_on_validation_and_forces_disagreements(self):
+        y=np.array([0,1,1,0,1,0],bool)
+        p4=np.array([.1,.1,.9,.1,.1,.1]);p8=np.array([.1,.1,.1,.1,.1,.1]);p24=np.array([.1,.9,.9,.9,.9,.1])
+        reads=np.array([8]*6);avail=np.array([24]*6);score=np.array([0.,.9,.2,.3,.8,.1])
+        chosen=tune_ranked_budget(y,p4,p8,p24,reads,avail,.5,score)
+        self.assertIsNotNone(chosen)
+        pred,cost,query=route_ranked(y,p4,p8,p24,reads,avail,.5,score,chosen["budget_share"])
+        self.assertTrue(query[2])
+        self.assertEqual(int(query.sum()),round(chosen["budget_share"]*len(y)))
+        self.assertTrue(np.all(cost>=reads))
 
 if __name__=="__main__": unittest.main()
