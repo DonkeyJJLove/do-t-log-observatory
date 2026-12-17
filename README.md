@@ -72,3 +72,5 @@ W R20F cyklometr zachował decyzje i ślady silnego grupowanego planisty przy 46
 
 
 **R21 development study.** [HDFS early-read margin gate](docs/r21-hdfs-margin-gate.md) tests whether the frozen observer’s raw early scores can guide additional reads. Its historical TEST is already open, so any result is post-hoc development evidence only.
+
+**R21 D7–D10 (17.12.2026).** [Rzeczywisty Collector, wektorowe dekodowanie i leniwa cecha czasowa](docs/r21-d7-d10-collector.md). Bez różnic w wartościach wyjściowych; oddzielne pomiary CPU samego analityka i pełnego toru na przygotowanych danych HDFS. Wynik rozwojowy, nie kwalifikacja R21.
