@@ -151,6 +151,41 @@ def tune_ranked_budget(y,p4,p8,p24,base_reads,available,model_threshold,score):
             "mean_reads":chosen["mean_reads"],"selection_rule":"minimum validation reads among fixed query budgets meeting point gates"}
 
 
+def route_ranked_batches(p4,p8,p24,base_reads,available,model_threshold,score,
+                         budget_share,ready_time,batch_size):
+    """Rank only within each consecutive bounded batch; never inspect a later batch."""
+    p4=np.asarray(p4);p8=np.asarray(p8);p24=np.asarray(p24);score=np.asarray(score)
+    n=len(p4);v4=p4>=model_threshold;v8=p8>=model_threshold;v24=p24>=model_threshold
+    query=np.zeros(n,dtype=bool);wait=np.zeros(n,dtype=float)
+    for start in range(0,n,batch_size):
+        stop=min(n,start+batch_size);ix=np.arange(start,stop)
+        forced=v4[ix]!=v8[ix];eligible=ix[~forced]
+        target=max(int(forced.sum()),int(round(float(budget_share)*len(ix))))
+        k=min(len(eligible),max(0,target-int(forced.sum())))
+        selected=eligible[np.argsort(-score[eligible],kind="stable")[:k]]
+        query[ix[forced]]=True;query[selected]=True
+        batch_ready=float(np.max(ready_time[ix]))
+        wait[ix]=np.maximum(0.,batch_ready-np.asarray(ready_time)[ix])
+    pred=np.where(query,v24,v8).astype(bool)
+    reads=np.where(query,np.asarray(available),np.asarray(base_reads))
+    return pred,reads,query,wait
+
+
+def evaluate_ranked_batches(y,p4,p8,p24,base_reads,available,model_threshold,score,
+                            budget_share,ready_time,batch_sizes=(1,16,64,256,512,1024)):
+    rows=[]
+    for size in batch_sizes:
+        pred,reads,query,wait=route_ranked_batches(p4,p8,p24,base_reads,available,
+            model_threshold,score,budget_share,ready_time,size)
+        rows.append({"batch_size":size,"metrics":confusion(y,pred),
+            "query_share":float(query.mean()),"mean_reads":float(np.mean(reads)),
+            "wait_proxy_seconds":{"p50":float(np.quantile(wait,.5)/1000),
+                                   "p95":float(np.quantile(wait,.95)/1000),
+                                   "max":float(np.max(wait)/1000)},
+            "wait_proxy_definition":"from each unit's 8th-event timestamp to the latest 8th-event timestamp in its batch; excludes ingest, compute and scheduler latency"})
+    return rows
+
+
 def tune_margin(y,p4,p8,p24,base_reads,available,model_threshold):
     margins=np.minimum(np.abs(p4-model_threshold),np.abs(p8-model_threshold))
     grid=np.unique(np.r_[np.quantile(margins,np.linspace(0,1,201)),np.inf])
@@ -279,6 +314,10 @@ def run(cache:Path, workdir:Path, output:Path):
         def baseline(ix):
             pred,_,_,reads=run_policy(model,token[ix],time[ix])
             return pred,reads
+        def prefix_ready_time(ix):
+            tok=token[ix];tm=time[ix];count=(tok>0).sum(axis=1)
+            last=np.maximum(0,np.minimum(count,8)-1)
+            return tm[np.arange(len(ix)),last]
         p4t,p8t,p24t,avail_t=stage_arrays(tune_ix); base_t,reads_t=baseline(tune_ix)
         y_t=key["y"][tune_ix]
         chosen=tune_margin(y_t,p4t,p8t,p24t,reads_t,avail_t,threshold)
@@ -306,6 +345,9 @@ def run(cache:Path, workdir:Path, output:Path):
         value_rank_validation=rank_value_audit(value_score[val_agree],utility_target[split:][val_agree])
         value_frontier_validation=ranked_gate_frontier(y_t[split:],p4t[split:],p8t[split:],p24t[split:],
             reads_t[split:],avail_t[split:],threshold,value_score)
+        value_batch_validation=(evaluate_ranked_batches(y_t[split:],p4t[split:],p8t[split:],p24t[split:],
+            reads_t[split:],avail_t[split:],threshold,value_score,value_budget["budget_share"],
+            prefix_ready_time(tune_ix[split:])) if value_budget is not None else None)
         result={"study":"R21-HDFS-MARGIN-GATE","status":"DEVELOPMENT_ONLY_HISTORICAL_TEST_PREVIOUSLY_OPENED",
                 "source_archive_sha256":json.loads((root/"sources.json").read_text())["hdfs"]["sha256"],
                 "observer_file_sha256":sha(model_path),"selected_observer":freeze["selected"],
@@ -320,7 +362,8 @@ def run(cache:Path, workdir:Path, output:Path):
                             "classifier":value_models[2],"validation_gate":value_chosen,
                             "validation_fixed_budget":value_budget,
                             "validation_value_ranking":value_rank_validation,
-                            "validation_frontier":value_frontier_validation}},
+                            "validation_frontier":value_frontier_validation,
+                            "validation_batch_frontier":value_batch_validation}},
                 "test":"NOT_EVALUATED_NO_TUNE_GATE"}
         if chosen is not None:
             p4e,p8e,p24e,avail_e=stage_arrays(test_ix); base_e,reads_e=baseline(test_ix)
@@ -372,6 +415,9 @@ def run(cache:Path, workdir:Path, output:Path):
                 result["test"]["context_budget_gate"]={"budget_share_from_validation":value_budget["budget_share"],
                     "metrics":confusion(y,pred_b),"mean_reads":float(np.mean(reads_b)),
                     "query_share":float(np.mean(query_b)),"matched_random_extension":rand_b}
+                result["test"]["bounded_batch_frontier"]=evaluate_ranked_batches(y,p4e,p8e,p24e,
+                    reads_e,avail_e,threshold,value_score_test,value_budget["budget_share"],
+                    prefix_ready_time(test_ix))
     output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(json.dumps(result,sort_keys=True,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     print(json.dumps(result,sort_keys=True,separators=(",",":")),flush=True)
