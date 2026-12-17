@@ -50,6 +50,38 @@ def tune_margin(y,p4,p8,p24,base_reads,available,model_threshold):
             "selection_rule":"minimum TUNE mean reads among candidates meeting FPR<=3%, FNR<=10%, BER<=10%, sensitivity>=90%"}
 
 
+def matched_random_extension(y,p4,p8,p24,base_reads,available,model_threshold,query_share,
+                             repeats=1000,seed=20261217):
+    """Post-hoc control: same number of extensions, randomize only agreeing votes."""
+    p4=np.asarray(p4); p8=np.asarray(p8); p24=np.asarray(p24)
+    y=np.asarray(y,dtype=bool); base_reads=np.asarray(base_reads); available=np.asarray(available)
+    v4=p4>=model_threshold; v8=p8>=model_threshold; v24=p24>=model_threshold
+    disagreement=v4!=v8
+    forced=int(disagreement.sum())
+    total=int(round(float(query_share)*len(y)))
+    extra=max(0,total-forced)
+    agreement_ix=np.flatnonzero(~disagreement)
+    if extra>len(agreement_ix):
+        raise ValueError("matched random extension exceeds agreeing-vote population")
+    rng=np.random.default_rng(seed)
+    scores=[]; reads=[]
+    for _ in range(repeats):
+        query=disagreement.copy()
+        if extra:
+            query[rng.choice(agreement_ix,size=extra,replace=False)]=True
+        pred=np.where(query,v24,v8)
+        scores.append(confusion(y,pred))
+        reads.append(float(np.mean(np.where(query,available,base_reads))))
+    bers=np.array([x["ber"] for x in scores])
+    fnrs=np.array([x["fnr"] for x in scores])
+    fprs=np.array([x["fpr"] for x in scores])
+    return {"repeats":repeats,"seed":seed,"query_share":total/len(y),
+            "ber_mean":float(bers.mean()),"ber_p05":float(np.quantile(bers,.05)),
+            "ber_p95":float(np.quantile(bers,.95)),"fnr_mean":float(fnrs.mean()),
+            "fpr_mean":float(fprs.mean()),"mean_reads":float(np.mean(reads)),
+            "gate_ber_beats_random_share":None}
+
+
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -93,10 +125,14 @@ def run(cache:Path, workdir:Path, output:Path):
             p4e,p8e,p24e,avail_e=stage_arrays(test_ix); base_e,reads_e=baseline(test_ix)
             pred,reads,queried=route(p4e,p8e,p24e,reads_e,avail_e,threshold,chosen["margin_cut"])
             y=key["y"][test_ix]
+            random_control=matched_random_extension(y,p4e,p8e,p24e,reads_e,avail_e,threshold,
+                                                    float(np.mean(queried)))
+            random_control["gate_ber_beats_random_share"]=bool(confusion(y,pred)["ber"]<random_control["ber_mean"])
             result["test"]={"n":int(len(test_ix)),"baseline":confusion(y,base_e),
                 "selected_gate":confusion(y,pred),"mean_reads":float(np.mean(reads)),
                 "baseline_mean_reads":float(np.mean(reads_e)),"full_mean_available":float(np.mean(avail_e)),
-                "query_share":float(np.mean(queried)),"status":"POST_HOC_DEVELOPMENT_DIAGNOSTIC_NOT_INDEPENDENT_QUALIFICATION"}
+                "query_share":float(np.mean(queried)),"matched_random_extension":random_control,
+                "status":"POST_HOC_DEVELOPMENT_DIAGNOSTIC_NOT_INDEPENDENT_QUALIFICATION"}
     output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(json.dumps(result,sort_keys=True,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     print(json.dumps(result,sort_keys=True,separators=(",",":")),flush=True)
