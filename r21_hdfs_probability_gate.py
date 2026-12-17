@@ -369,8 +369,10 @@ def run(cache:Path, workdir:Path, output:Path, site="hdfs"):
     root=Path(__file__).resolve().parent
     prepared=workdir/"prepared"; prepared.mkdir(parents=True,exist_ok=True)
     prepare(cache,prepared,site)
-    freeze=json.loads((root/"models"/(site+"-freeze.json")).read_text())
-    model_path=root/"models"/(site+"-"+freeze["selected"]["family"]+".json")
+    # Hadoop is a transfer dataset for the frozen HDFS observer; BGL has its own freeze.
+    model_site="hdfs" if site=="hadoop" else site
+    freeze=json.loads((root/"models"/(model_site+"-freeze.json")).read_text())
+    model_path=root/"models"/(model_site+"-"+freeze["selected"]["family"]+".json")
     if sha(model_path)!=freeze["observers"][freeze["selected"]["family"]]:
         raise ValueError("frozen_observer_digest_mismatch")
     model=Observer(json.loads(model_path.read_text()))
@@ -543,7 +545,7 @@ def main():
     parser.add_argument("--cache",type=Path,required=True)
     parser.add_argument("--workdir",type=Path,required=True)
     parser.add_argument("--output",type=Path,required=True)
-    parser.add_argument("--site",choices=("hdfs","bgl"),default="hdfs")
+    parser.add_argument("--site",choices=("hdfs","bgl","hadoop"),default="hdfs")
     args=parser.parse_args()
     run(args.cache.resolve(),args.workdir.resolve(),args.output.resolve(),args.site)
 
