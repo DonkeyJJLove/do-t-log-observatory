@@ -1,4 +1,4 @@
-name: R21 cross-dataset three-dataset threshold transfer diagnostics
+name: R21 cross-dataset Hadoop frozen-transfer and threshold diagnostics
 on:
   push:
     branches: [main]
