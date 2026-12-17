@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
 from r21_hdfs_probability_gate import (confusion,matched_random_extension,route,
     fit_value_ranker,oracle_extension_frontier,predict_net_value,
-    prefix_context_features,rank_value_audit,
+    prefix_context_features,rank_value_audit,ranked_gate_frontier,
     route_utility,tune_margin,utility_features)
 
 class ProbabilityGateTests(unittest.TestCase):
@@ -77,5 +77,12 @@ class ProbabilityGateTests(unittest.TestCase):
         score=predict_net_value(models,x[:7])
         self.assertEqual(score.shape,(7,))
         self.assertTrue(np.all(np.isfinite(score)))
+
+    def test_ranked_frontier_spends_query_budget_on_high_scores(self):
+        y=np.array([0,1,1,0],bool)
+        p4=np.array([.1,.1,.9,.1]);p8=np.array([.1,.1,.1,.1]);p24=np.array([.1,.9,.9,.9])
+        rows=ranked_gate_frontier(y,p4,p8,p24,np.array([8]*4),np.array([24]*4),.5,np.array([0.,1.,.2,.3]),(.5,1.))
+        self.assertEqual(rows[0]["queries"],2)
+        self.assertEqual(rows[1]["queries"],4)
 
 if __name__=="__main__": unittest.main()
