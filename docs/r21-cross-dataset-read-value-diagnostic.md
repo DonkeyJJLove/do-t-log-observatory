@@ -27,3 +27,11 @@ On HDFS, thresholds (0.05, 0.01, 0.20) met the point gates on the later TUNE por
 For BGL, no triple passed the fixed gates on the fit portion of TUNE, so the later TUNE and TEST were not used to score a thresholded policy. For Hadoop, the archive has 55 units, all in TEST and none in TUNE. The frozen HDFS observer predicted all 55 as positive: 44 true positives and 11 false positives (FPR 100%), while reading 8 of 24 events per unit. That is a descriptive cross-dataset failure, not a basis for threshold adjustment.
 
 All three sources and all TEST labels in this repository have been publicly available or previously inspected. These outcomes help reject weak variants and shape the next experiment; they do not qualify a performance claim. The next valid confirmation needs a genuinely unseen and sealed dataset with a frozen observer and preregistered read budget.
+
+## Run 25: confidence-bound gate
+
+[Run 25](https://github.com/DonkeyJJLove/do-t-log-observatory/actions/runs/50125326358) passed the workflow and unit-test steps on HDFS, BGL, and Hadoop. The additional gate requires one-sided 95% Wilson upper bounds of FPR ≤3%, FNR ≤10%, and BER ≤10%, plus sensitivity lower bound ≥90%.
+
+BGL still has no feasible prefix-threshold triple on the fit portion of TUNE. HDFS has one, but it requires querying 95.1% of units on the fit partition (mean 16.43 reads) and 94.5% on the later TUNE partition (mean 18.54 reads). Thus the confidence-aware rule satisfies the statistical point-quality constraints only by approaching full reads; it does not demonstrate an efficient monitoring advantage. This selected conservative triple was not scored on TEST.
+
+The earlier, cheaper HDFS stage-threshold triple remains inferior to its matched random control on historical TEST. None of the tested threshold variants establishes a breakthrough. The next experiment must evaluate a frozen policy on a genuinely new stream with labels withheld until the run is complete; repeated tuning on these public datasets will not establish independence.
