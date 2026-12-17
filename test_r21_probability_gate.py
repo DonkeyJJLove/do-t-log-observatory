@@ -6,8 +6,8 @@ ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
 from r21_hdfs_probability_gate import (confusion,matched_random_extension,route,
     fit_value_ranker,oracle_extension_frontier,predict_net_value,
-    prefix_context_features,rank_value_audit,ranked_gate_frontier,
-    route_ranked,route_utility,tune_margin,tune_ranked_budget,utility_features)
+    evaluate_ranked_batches,prefix_context_features,rank_value_audit,ranked_gate_frontier,
+    route_ranked,route_ranked_batches,route_utility,tune_margin,tune_ranked_budget,utility_features)
 
 class ProbabilityGateTests(unittest.TestCase):
     def test_disagreement_always_requests_full_window_and_uses_actual_cost(self):
@@ -95,5 +95,13 @@ class ProbabilityGateTests(unittest.TestCase):
         self.assertTrue(query[2])
         self.assertEqual(int(query.sum()),round(chosen["budget_share"]*len(y)))
         self.assertTrue(np.all(cost>=reads))
+
+    def test_batch_ranker_cannot_select_from_a_later_batch(self):
+        p4=np.array([.1,.1,.1,.1]);p8=p4.copy();p24=np.array([.9,.9,.9,.9])
+        pred,reads,query,wait=route_ranked_batches(p4,p8,p24,np.array([8]*4),np.array([24]*4),
+            .5,np.array([.5,.4,.3,1.]),.5,np.array([1000,2000,10000,11000]),2)
+        self.assertEqual(query.tolist(),[True,False,False,True])
+        self.assertEqual(wait.tolist(),[1000.,0.,1000.,0.])
+        self.assertEqual(reads.tolist(),[24,8,8,24])
 
 if __name__=="__main__": unittest.main()
