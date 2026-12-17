@@ -8,6 +8,8 @@ Czy można przestać czytać log i zachować poprawną decyzję? Repozytorium od
 
 **Granica wczesnej bramki na HDFS.** [Diagnostyka podziału v4/v8](docs/risk-frontier-hdfs.md) odtwarza ograniczenie wewnątrz grupy zgodnych wczesnych decyzji. To analiza post-hoc na już otwartym TEST; wskazuje wymagany dodatkowy sygnał, ale nie jest nową walidacją ani wynikiem R21.
 
+**Kierunek R21-D3.** [Certyfikowane pomijanie odczytów](https://github.com/DonkeyJJLove/do-t-predictive-defense-arena/blob/8af2b202d381a97412feac0d7145956fbb91d4fe/docs/R21-D3-CERTIFIED-ROUTING.md) dowodzi w odrębnym, syntetycznym modelu, że decyzję można zamknąć przed pełnym odczytem, jeżeli każda możliwa kompletacja pozostałych obserwacji ją zachowuje. W tym modelu osiągnięto 96,92% redukcji logicznych odczytów przy 64 czujnikach i wysokiej trafności metasygnału. Nie jest to wynik HDFS ani pomiar CPU. Następny etap wymaga zmierzenia w rzeczywistych danych wcześniejszego kontekstu i zwężenia przedziału decyzji drzewa 24 zdarzeń; dotychczasowe wyniki HDFS pozostają niezmienione.
+
 **Logowanie użytkowników.** Osobne doświadczenie przewiduje następny jawny werdykt demona OpenSSH z najwyżej czterech wcześniejszych typów wiadomości. W ostatnich pięciu dniach z wpisami rozpoznało 49 854 z 49 884 odrzuceń i 75 z 80 akceptacji. Wcześniejsze komunikaty PAM mogą już sygnalizować błąd. Badanie mierzy wynik pojedynczej próby uwierzytelnienia na tym serwerze.
 
 [Raport i kwalifikacja R01–R15](docs/wyniki.md) · [Kontrola z czystego klonu](docs/odtworzenie.md) · [Odtworzenie pierwszego cyklu](docs/historia.md) · [Pierwotny protokół L1](PROTOKOL.md) · [Protokół OpenSSH](docs/protokol-ssh.md) · [Protokół L2](docs/protokol-l2.md) · [Decyzje i oddzielne klucze ocen](evidence/)
