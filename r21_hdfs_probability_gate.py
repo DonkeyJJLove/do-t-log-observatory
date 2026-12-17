@@ -335,19 +335,19 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def run(cache:Path, workdir:Path, output:Path):
+def run(cache:Path, workdir:Path, output:Path, site="hdfs"): 
     # Imports are deferred so unit tests can exercise routing without data downloads.
     from prepare import prepare
     from observer import Observer
     root=Path(__file__).resolve().parent
     prepared=workdir/"prepared"; prepared.mkdir(parents=True,exist_ok=True)
-    prepare(cache,prepared,"hdfs")
-    freeze=json.loads((root/"models/hdfs-freeze.json").read_text())
-    model_path=root/"models"/("hdfs-"+freeze["selected"]["family"]+".json")
+    prepare(cache,prepared,site)
+    freeze=json.loads((root/"models"/(site+"-freeze.json")).read_text())
+    model_path=root/"models"/(site+"-"+freeze["selected"]["family"]+".json")
     if sha(model_path)!=freeze["observers"][freeze["selected"]["family"]]:
         raise ValueError("frozen_observer_digest_mismatch")
     model=Observer(json.loads(model_path.read_text()))
-    with np.load(prepared/"hdfs.npz") as raw, np.load(prepared/"hdfs-key.npz") as key:
+    with np.load(prepared/(site+".npz")) as raw, np.load(prepared/(site+"-key.npz")) as key:
         token,time,roles=raw["token"],raw["time"],key["role"]
         tune_ix=np.flatnonzero(roles==1); test_ix=np.flatnonzero(roles==2)
         threshold=float(freeze["selected"]["threshold"])
@@ -398,8 +398,8 @@ def run(cache:Path, workdir:Path, output:Path):
             prefix_ready_time(tune_ix[split:])) if value_budget is not None else None)
         value_batch_budget=tune_batch_budget(y_t[split:],p4t[split:],p8t[split:],p24t[split:],
             reads_t[split:],avail_t[split:],threshold,value_score,prefix_ready_time(tune_ix[split:]))
-        result={"study":"R21-HDFS-MARGIN-GATE","status":"DEVELOPMENT_ONLY_HISTORICAL_TEST_PREVIOUSLY_OPENED",
-                "source_archive_sha256":json.loads((root/"sources.json").read_text())["hdfs"]["sha256"],
+        result={"study":"R21-"+site.upper()+"-READ-VALUE","status":"DEVELOPMENT_ONLY_HISTORICAL_TEST_PREVIOUSLY_OPENED",
+                "source_archive_sha256":json.loads((root/"sources.json").read_text())[site]["sha256"],
                 "observer_file_sha256":sha(model_path),"selected_observer":freeze["selected"],
                 "score_semantics":"raw decision-tree leaf positive-class frequencies; not probability-calibrated",
                 "tune":{"n":int(len(tune_ix)),"baseline":confusion(y_t,base_t),"selected_gate":chosen,
@@ -494,8 +494,9 @@ def main():
     parser.add_argument("--cache",type=Path,required=True)
     parser.add_argument("--workdir",type=Path,required=True)
     parser.add_argument("--output",type=Path,required=True)
+    parser.add_argument("--site",choices=("hdfs","bgl"),default="hdfs")
     args=parser.parse_args()
-    run(args.cache.resolve(),args.workdir.resolve(),args.output.resolve())
+    run(args.cache.resolve(),args.workdir.resolve(),args.output.resolve(),args.site)
 
 if __name__=="__main__":
     main()
