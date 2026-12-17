@@ -1,4 +1,4 @@
-name: R21 HDFS margin gate (development)
+name: R21 cross-dataset read-value and threshold diagnostics
 on:
   push:
     branches: [main]
