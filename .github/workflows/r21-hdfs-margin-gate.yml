@@ -1,4 +1,4 @@
-name: R21 cross-dataset threshold-vector replay diagnostic
+name: R21 cross-dataset matched-random threshold comparison
 on:
   push:
     branches: [main]
