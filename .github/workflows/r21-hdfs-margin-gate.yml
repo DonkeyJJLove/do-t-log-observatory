@@ -4,11 +4,16 @@ on:
     branches: [main]
     paths:
       - r21_hdfs_probability_gate.py
+      - .github/workflows/r21-hdfs-margin-gate.yml
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  hdfs-development:
+  read-value-development:
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [hdfs, bgl]
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -20,12 +25,12 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Test early-read gate rules
         run: python -m unittest test_r21_probability_gate -v
-      - name: Run frozen HDFS margin-gate study
-        run: python r21_hdfs_probability_gate.py --cache data --workdir runs/r21-gate --output runs/r21-gate/result.json
+      - name: Run frozen ${{ matrix.site }} read-value study
+        run: python r21_hdfs_probability_gate.py --site ${{ matrix.site }} --cache data --workdir runs/r21-${{ matrix.site }}-gate --output runs/r21-${{ matrix.site }}-gate/result.json
       - name: Preserve result
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: r21-hdfs-margin-gate
+          name: r21-${{ matrix.site }}-read-value
           path: runs/r21-gate/result.json
           if-no-files-found: ignore
