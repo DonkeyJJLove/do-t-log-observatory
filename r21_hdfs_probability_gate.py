@@ -113,6 +113,40 @@ def matched_random_extension(y,p4,p8,p24,base_reads,available,model_threshold,qu
             "gate_ber_beats_random_share":None}
 
 
+def oracle_extension_frontier(y,p4,p8,p24,base_reads,available,model_threshold,
+                              query_shares=(.10,.25,.50,.75,1.0)):
+    """Label-aware, non-deployable upper bound for selecting agreeing-vote extensions."""
+    y=np.asarray(y,dtype=bool);p4=np.asarray(p4);p8=np.asarray(p8);p24=np.asarray(p24)
+    base_reads=np.asarray(base_reads);available=np.asarray(available)
+    v4=p4>=model_threshold;v8=p8>=model_threshold;v24=p24>=model_threshold
+    forced=v4!=v8
+    eligible=np.flatnonzero(~forced)
+    gain=(v24==y).astype(int)-(v8==y).astype(int)
+    extra=np.maximum(0,available-base_reads)
+    # Prefer changes that correct a label, then neutral changes; within each class
+    # of action prefer extensions with lower observed read cost.
+    order=eligible[np.lexsort((eligible,extra[eligible],-gain[eligible]))]
+    frontier=[]
+    for share in query_shares:
+        total=max(int(forced.sum()),int(round(float(share)*len(y))))
+        count=min(len(order),max(0,total-int(forced.sum())))
+        query=forced.copy();query[order[:count]]=True
+        pred=np.where(query,v24,v8)
+        reads=np.where(query,available,base_reads)
+        frontier.append({"requested_query_share":float(share),"actual_query_share":float(query.mean()),
+                         "queries":int(query.sum()),"metrics":confusion(y,pred),
+                         "mean_reads":float(np.mean(reads))})
+    query=forced|( (~forced)&(gain>0) )
+    pred=np.where(query,v24,v8);reads=np.where(query,available,base_reads)
+    return {"status":"LABEL_AWARE_ORACLE_UPPER_BOUND_NOT_DEPLOYABLE",
+            "forced_disagreements":int(forced.sum()),"eligible_agreeing":int((~forced).sum()),
+            "beneficial_agreeing_extensions":int(((~forced)&(gain>0)).sum()),
+            "harmful_agreeing_extensions":int(((~forced)&(gain<0)).sum()),
+            "no_harm_query_all_beneficial":{"query_share":float(query.mean()),
+                "metrics":confusion(y,pred),"mean_reads":float(np.mean(reads))},
+            "frontier":frontier}
+
+
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -176,6 +210,7 @@ def run(cache:Path, workdir:Path, output:Path):
             random_control=matched_random_extension(y,p4e,p8e,p24e,reads_e,avail_e,threshold,
                                                     float(np.mean(queried)))
             random_control["gate_ber_beats_random_share"]=bool(confusion(y,pred)["ber"]<random_control["ber_mean"])
+            oracle=oracle_extension_frontier(y,p4e,p8e,p24e,reads_e,avail_e,threshold)
             utility_test=None
             if utility_chosen is not None:
                 p4u,p8u,p24u,avail_u=stage_arrays(test_ix); base_u,reads_u=baseline(test_ix)
@@ -190,6 +225,7 @@ def run(cache:Path, workdir:Path, output:Path):
                 "selected_gate":confusion(y,pred),"mean_reads":float(np.mean(reads)),
                 "baseline_mean_reads":float(np.mean(reads_e)),"full_mean_available":float(np.mean(avail_e)),
                 "query_share":float(np.mean(queried)),"matched_random_extension":random_control,
+                "oracle_upper_bound":oracle,
                 "utility_gate":utility_test,
                 "status":"POST_HOC_DEVELOPMENT_DIAGNOSTIC_NOT_INDEPENDENT_QUALIFICATION"}
     output.parent.mkdir(parents=True,exist_ok=True)
