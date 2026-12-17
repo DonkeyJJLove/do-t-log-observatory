@@ -1,0 +1,666 @@
+{
+  "fnr": [
+    {
+      "hypothetical_true_rate": 0.02,
+      "max_errors": 0,
+      "n_issued_or_independent": 44,
+      "pass_probability": 0.4110998615034954
+    },
+    {
+      "hypothetical_true_rate": 0.04,
+      "max_errors": 0,
+      "n_issued_or_independent": 44,
+      "pass_probability": 0.16593356876394985
+    },
+    {
+      "hypothetical_true_rate": 0.06,
+      "max_errors": 0,
+      "n_issued_or_independent": 44,
+      "pass_probability": 0.06570910598713336
+    },
+    {
+      "hypothetical_true_rate": 0.02,
+      "max_errors": 3,
+      "n_issued_or_independent": 100,
+      "pass_probability": 0.8589615633982952
+    },
+    {
+      "hypothetical_true_rate": 0.04,
+      "max_errors": 3,
+      "n_issued_or_independent": 100,
+      "pass_probability": 0.42947556930293573
+    },
+    {
+      "hypothetical_true_rate": 0.06,
+      "max_errors": 3,
+      "n_issued_or_independent": 100,
+      "pass_probability": 0.14302308806926978
+    },
+    {
+      "hypothetical_true_rate": 0.02,
+      "max_errors": 10,
+      "n_issued_or_independent": 200,
+      "pass_probability": 0.9974694005646545
+    },
+    {
+      "hypothetical_true_rate": 0.04,
+      "max_errors": 10,
+      "n_issued_or_independent": 200,
+      "pass_probability": 0.8199789826230907
+    },
+    {
+      "hypothetical_true_rate": 0.06,
+      "max_errors": 10,
+      "n_issued_or_independent": 200,
+      "pass_probability": 0.3407091371037035
+    },
+    {
+      "hypothetical_true_rate": 0.02,
+      "max_errors": 26,
+      "n_issued_or_independent": 400,
+      "pass_probability": 0.9999999339841762
+    },
+    {
+      "hypothetical_true_rate": 0.04,
+      "max_errors": 26,
+      "n_issued_or_independent": 400,
+      "pass_probability": 0.9936387014106316
+    },
+    {
+      "hypothetical_true_rate": 0.06,
+      "max_errors": 26,
+      "n_issued_or_independent": 400,
+      "pass_probability": 0.7083534290881841
+    },
+    {
+      "hypothetical_true_rate": 0.02,
+      "max_errors": 60,
+      "n_issued_or_independent": 800,
+      "pass_probability": 1.0
+    },
+    {
+      "hypothetical_true_rate": 0.04,
+      "max_errors": 60,
+      "n_issued_or_independent": 800,
+      "pass_probability": 0.9999980984789962
+    },
+    {
+      "hypothetical_true_rate": 0.06,
+      "max_errors": 60,
+      "n_issued_or_independent": 800,
+      "pass_probability": 0.9651237129834942
+    }
+  ],
+  "fpr": [
+    {
+      "hypothetical_true_rate": 0.005,
+      "max_errors": 0,
+      "n_issued_or_independent": 152,
+      "pass_probability": 0.4667757370159048
+    },
+    {
+      "hypothetical_true_rate": 0.01,
+      "max_errors": 0,
+      "n_issued_or_independent": 152,
+      "pass_probability": 0.21704489667280788
+    },
+    {
+      "hypothetical_true_rate": 0.02,
+      "max_errors": 0,
+      "n_issued_or_independent": 152,
+      "pass_probability": 0.046383498802245696
+    },
+    {
+      "hypothetical_true_rate": 0.005,
+      "max_errors": 2,
+      "n_issued_or_independent": 300,
+      "pass_probability": 0.8091624681003902
+    },
+    {
+      "hypothetical_true_rate": 0.01,
+      "max_errors": 2,
+      "n_issued_or_independent": 300,
+      "pass_probability": 0.42206391753974304
+    },
+    {
+      "hypothetical_true_rate": 0.02,
+      "max_errors": 2,
+      "n_issued_or_independent": 300,
+      "pass_probability": 0.06018369789056976
+    },
+    {
+      "hypothetical_true_rate": 0.005,
+      "max_errors": 8,
+      "n_issued_or_independent": 600,
+      "pass_probability": 0.9962977147030913
+    },
+    {
+      "hypothetical_true_rate": 0.01,
+      "max_errors": 8,
+      "n_issued_or_independent": 600,
+      "pass_probability": 0.8482775808051716
+    },
+    {
+      "hypothetical_true_rate": 0.02,
+      "max_errors": 8,
+      "n_issued_or_independent": 600,
+      "pass_probability": 0.15238779000221983
+    },
+    {
+      "hypothetical_true_rate": 0.005,
+      "max_errors": 17,
+      "n_issued_or_independent": 1000,
+      "pass_probability": 0.9999950039845502
+    },
+    {
+      "hypothetical_true_rate": 0.01,
+      "max_errors": 17,
+      "n_issued_or_independent": 1000,
+      "pass_probability": 0.9861674182699915
+    },
+    {
+      "hypothetical_true_rate": 0.02,
+      "max_errors": 17,
+      "n_issued_or_independent": 1000,
+      "pass_probability": 0.29472307648515705
+    },
+    {
+      "hypothetical_true_rate": 0.005,
+      "max_errors": 29,
+      "n_issued_or_independent": 1500,
+      "pass_probability": 0.9999999995848182
+    },
+    {
+      "hypothetical_true_rate": 0.01,
+      "max_errors": 29,
+      "n_issued_or_independent": 1500,
+      "pass_probability": 0.9996117657575166
+    },
+    {
+      "hypothetical_true_rate": 0.02,
+      "max_errors": 29,
+      "n_issued_or_independent": 1500,
+      "pass_probability": 0.4749821145276504
+    }
+  ],
+  "notes": [
+    "true rates and discordance are hypothetical, not estimated from D14-D19",
+    "issued class denominators are not the total number of sessions",
+    "quality probability includes effect and McNemar only, not BCa or other gates",
+    "gate events are correlated; do not multiply marginals to estimate joint power",
+    "freeze sample size, split and analysis before label release"
+  ],
+  "paired_error_deterioration": [
+    {
+      "hypothetical_true_rate": 0.001,
+      "max_errors": 0,
+      "n_issued_or_independent": 459,
+      "pass_probability": 0.6317701402576928
+    },
+    {
+      "hypothetical_true_rate": 0.002,
+      "max_errors": 0,
+      "n_issued_or_independent": 459,
+      "pass_probability": 0.3989499830003038
+    },
+    {
+      "hypothetical_true_rate": 0.003,
+      "max_errors": 0,
+      "n_issued_or_independent": 459,
+      "pass_probability": 0.25181272051569165
+    },
+    {
+      "hypothetical_true_rate": 0.005,
+      "max_errors": 0,
+      "n_issued_or_independent": 459,
+      "pass_probability": 0.10018300685223602
+    },
+    {
+      "hypothetical_true_rate": 0.001,
+      "max_errors": 0,
+      "n_issued_or_independent": 600,
+      "pass_probability": 0.5486469074854969
+    },
+    {
+      "hypothetical_true_rate": 0.002,
+      "max_errors": 0,
+      "n_issued_or_independent": 600,
+      "pass_probability": 0.300832513575459
+    },
+    {
+      "hypothetical_true_rate": 0.003,
+      "max_errors": 0,
+      "n_issued_or_independent": 600,
+      "pass_probability": 0.16485229098337847
+    },
+    {
+      "hypothetical_true_rate": 0.005,
+      "max_errors": 0,
+      "n_issued_or_independent": 600,
+      "pass_probability": 0.049413822110038724
+    },
+    {
+      "hypothetical_true_rate": 0.001,
+      "max_errors": 1,
+      "n_issued_or_independent": 800,
+      "pass_probability": 0.8088281464960217
+    },
+    {
+      "hypothetical_true_rate": 0.002,
+      "max_errors": 1,
+      "n_issued_or_independent": 800,
+      "pass_probability": 0.5247369363340049
+    },
+    {
+      "hypothetical_true_rate": 0.003,
+      "max_errors": 1,
+      "n_issued_or_independent": 800,
+      "pass_probability": 0.30798320767202525
+    },
+    {
+      "hypothetical_true_rate": 0.005,
+      "max_errors": 1,
+      "n_issued_or_independent": 800,
+      "pass_probability": 0.09102842078462013
+    },
+    {
+      "hypothetical_true_rate": 0.001,
+      "max_errors": 2,
+      "n_issued_or_independent": 1000,
+      "pass_probability": 0.919790657159799
+    },
+    {
+      "hypothetical_true_rate": 0.002,
+      "max_errors": 2,
+      "n_issued_or_independent": 1000,
+      "pass_probability": 0.6766765065873642
+    },
+    {
+      "hypothetical_true_rate": 0.003,
+      "max_errors": 2,
+      "n_issued_or_independent": 1000,
+      "pass_probability": 0.42285348517922383
+    },
+    {
+      "hypothetical_true_rate": 0.005,
+      "max_errors": 2,
+      "n_issued_or_independent": 1000,
+      "pass_probability": 0.12401961723200054
+    },
+    {
+      "hypothetical_true_rate": 0.001,
+      "max_errors": 6,
+      "n_issued_or_independent": 1500,
+      "pass_probability": 0.9990819328704618
+    },
+    {
+      "hypothetical_true_rate": 0.002,
+      "max_errors": 6,
+      "n_issued_or_independent": 1500,
+      "pass_probability": 0.96664275154521
+    },
+    {
+      "hypothetical_true_rate": 0.003,
+      "max_errors": 6,
+      "n_issued_or_independent": 1500,
+      "pass_probability": 0.8313395432827738
+    },
+    {
+      "hypothetical_true_rate": 0.005,
+      "max_errors": 6,
+      "n_issued_or_independent": 1500,
+      "pass_probability": 0.37764053587797675
+    },
+    {
+      "hypothetical_true_rate": 0.001,
+      "max_errors": 9,
+      "n_issued_or_independent": 2000,
+      "pass_probability": 0.9999541669272576
+    },
+    {
+      "hypothetical_true_rate": 0.002,
+      "max_errors": 9,
+      "n_issued_or_independent": 2000,
+      "pass_probability": 0.9919338291410295
+    },
+    {
+      "hypothetical_true_rate": 0.003,
+      "max_errors": 9,
+      "n_issued_or_independent": 2000,
+      "pass_probability": 0.9163862213297466
+    },
+    {
+      "hypothetical_true_rate": 0.005,
+      "max_errors": 9,
+      "n_issued_or_independent": 2000,
+      "pass_probability": 0.4576160497839465
+    },
+    {
+      "hypothetical_true_rate": 0.001,
+      "max_errors": 17,
+      "n_issued_or_independent": 3000,
+      "pass_probability": 0.9999999965530841
+    },
+    {
+      "hypothetical_true_rate": 0.002,
+      "max_errors": 17,
+      "n_issued_or_independent": 3000,
+      "pass_probability": 0.9999443698253846
+    },
+    {
+      "hypothetical_true_rate": 0.003,
+      "max_errors": 17,
+      "n_issued_or_independent": 3000,
+      "pass_probability": 0.9947496739272337
+    },
+    {
+      "hypothetical_true_rate": 0.005,
+      "max_errors": 17,
+      "n_issued_or_independent": 3000,
+      "pass_probability": 0.7492841076532135
+    },
+    {
+      "hypothetical_true_rate": 0.001,
+      "max_errors": 25,
+      "n_issued_or_independent": 4000,
+      "pass_probability": 0.9999999999997737
+    },
+    {
+      "hypothetical_true_rate": 0.002,
+      "max_errors": 25,
+      "n_issued_or_independent": 4000,
+      "pass_probability": 0.9999996585227571
+    },
+    {
+      "hypothetical_true_rate": 0.003,
+      "max_errors": 25,
+      "n_issued_or_independent": 4000,
+      "pass_probability": 0.9996995549481758
+    },
+    {
+      "hypothetical_true_rate": 0.005,
+      "max_errors": 25,
+      "n_issued_or_independent": 4000,
+      "pass_probability": 0.8883737691647359
+    },
+    {
+      "hypothetical_true_rate": 0.001,
+      "max_errors": 33,
+      "n_issued_or_independent": 5000,
+      "pass_probability": 1.0
+    },
+    {
+      "hypothetical_true_rate": 0.002,
+      "max_errors": 33,
+      "n_issued_or_independent": 5000,
+      "pass_probability": 0.999999997973546
+    },
+    {
+      "hypothetical_true_rate": 0.003,
+      "max_errors": 33,
+      "n_issued_or_independent": 5000,
+      "pass_probability": 0.999983251235607
+    },
+    {
+      "hypothetical_true_rate": 0.005,
+      "max_errors": 33,
+      "n_issued_or_independent": 5000,
+      "pass_probability": 0.9506535070834624
+    }
+  ],
+  "quality_pair": [
+    {
+      "candidate_only_correct_probability": 0.2,
+      "expected_gain_pp": 10.0,
+      "n": 459,
+      "pass_probability_effect_and_mcnemar_only": 0.5135939164983586,
+      "reference_only_correct_probability": 0.1
+    },
+    {
+      "candidate_only_correct_probability": 0.225,
+      "expected_gain_pp": 15.0,
+      "n": 459,
+      "pass_probability_effect_and_mcnemar_only": 0.9809328069413092,
+      "reference_only_correct_probability": 0.075
+    },
+    {
+      "candidate_only_correct_probability": 0.25,
+      "expected_gain_pp": 20.0,
+      "n": 459,
+      "pass_probability_effect_and_mcnemar_only": 0.9999904739810715,
+      "reference_only_correct_probability": 0.05
+    },
+    {
+      "candidate_only_correct_probability": 0.325,
+      "expected_gain_pp": 15.0,
+      "n": 459,
+      "pass_probability_effect_and_mcnemar_only": 0.9423802377857621,
+      "reference_only_correct_probability": 0.175
+    },
+    {
+      "candidate_only_correct_probability": 0.2,
+      "expected_gain_pp": 10.0,
+      "n": 600,
+      "pass_probability_effect_and_mcnemar_only": 0.514913286480636,
+      "reference_only_correct_probability": 0.1
+    },
+    {
+      "candidate_only_correct_probability": 0.225,
+      "expected_gain_pp": 15.0,
+      "n": 600,
+      "pass_probability_effect_and_mcnemar_only": 0.9910789397066844,
+      "reference_only_correct_probability": 0.075
+    },
+    {
+      "candidate_only_correct_probability": 0.25,
+      "expected_gain_pp": 20.0,
+      "n": 600,
+      "pass_probability_effect_and_mcnemar_only": 0.9999994874030749,
+      "reference_only_correct_probability": 0.05
+    },
+    {
+      "candidate_only_correct_probability": 0.325,
+      "expected_gain_pp": 15.0,
+      "n": 600,
+      "pass_probability_effect_and_mcnemar_only": 0.9639964315605232,
+      "reference_only_correct_probability": 0.175
+    },
+    {
+      "candidate_only_correct_probability": 0.2,
+      "expected_gain_pp": 10.0,
+      "n": 800,
+      "pass_probability_effect_and_mcnemar_only": 0.5129152849525932,
+      "reference_only_correct_probability": 0.1
+    },
+    {
+      "candidate_only_correct_probability": 0.225,
+      "expected_gain_pp": 15.0,
+      "n": 800,
+      "pass_probability_effect_and_mcnemar_only": 0.9967769725485748,
+      "reference_only_correct_probability": 0.075
+    },
+    {
+      "candidate_only_correct_probability": 0.25,
+      "expected_gain_pp": 20.0,
+      "n": 800,
+      "pass_probability_effect_and_mcnemar_only": 0.9999999910429557,
+      "reference_only_correct_probability": 0.05
+    },
+    {
+      "candidate_only_correct_probability": 0.325,
+      "expected_gain_pp": 15.0,
+      "n": 800,
+      "pass_probability_effect_and_mcnemar_only": 0.9807046380177221,
+      "reference_only_correct_probability": 0.175
+    },
+    {
+      "candidate_only_correct_probability": 0.2,
+      "expected_gain_pp": 10.0,
+      "n": 1000,
+      "pass_probability_effect_and_mcnemar_only": 0.511551782299735,
+      "reference_only_correct_probability": 0.1
+    },
+    {
+      "candidate_only_correct_probability": 0.225,
+      "expected_gain_pp": 15.0,
+      "n": 1000,
+      "pass_probability_effect_and_mcnemar_only": 0.9988101952339258,
+      "reference_only_correct_probability": 0.075
+    },
+    {
+      "candidate_only_correct_probability": 0.25,
+      "expected_gain_pp": 20.0,
+      "n": 1000,
+      "pass_probability_effect_and_mcnemar_only": 0.9999999998390372,
+      "reference_only_correct_probability": 0.05
+    },
+    {
+      "candidate_only_correct_probability": 0.325,
+      "expected_gain_pp": 15.0,
+      "n": 1000,
+      "pass_probability_effect_and_mcnemar_only": 0.9894651482037462,
+      "reference_only_correct_probability": 0.175
+    },
+    {
+      "candidate_only_correct_probability": 0.2,
+      "expected_gain_pp": 10.0,
+      "n": 1500,
+      "pass_probability_effect_and_mcnemar_only": 0.5094319912756387,
+      "reference_only_correct_probability": 0.1
+    },
+    {
+      "candidate_only_correct_probability": 0.225,
+      "expected_gain_pp": 15.0,
+      "n": 1500,
+      "pass_probability_effect_and_mcnemar_only": 0.9998958987863605,
+      "reference_only_correct_probability": 0.075
+    },
+    {
+      "candidate_only_correct_probability": 0.25,
+      "expected_gain_pp": 20.0,
+      "n": 1500,
+      "pass_probability_effect_and_mcnemar_only": 0.9999999999999933,
+      "reference_only_correct_probability": 0.05
+    },
+    {
+      "candidate_only_correct_probability": 0.325,
+      "expected_gain_pp": 15.0,
+      "n": 1500,
+      "pass_probability_effect_and_mcnemar_only": 0.9975645270184549,
+      "reference_only_correct_probability": 0.175
+    },
+    {
+      "candidate_only_correct_probability": 0.2,
+      "expected_gain_pp": 10.0,
+      "n": 2000,
+      "pass_probability_effect_and_mcnemar_only": 0.5081683443699934,
+      "reference_only_correct_probability": 0.1
+    },
+    {
+      "candidate_only_correct_probability": 0.225,
+      "expected_gain_pp": 15.0,
+      "n": 2000,
+      "pass_probability_effect_and_mcnemar_only": 0.9999904668992214,
+      "reference_only_correct_probability": 0.075
+    },
+    {
+      "candidate_only_correct_probability": 0.25,
+      "expected_gain_pp": 20.0,
+      "n": 2000,
+      "pass_probability_effect_and_mcnemar_only": 1.0000000000000002,
+      "reference_only_correct_probability": 0.05
+    },
+    {
+      "candidate_only_correct_probability": 0.325,
+      "expected_gain_pp": 15.0,
+      "n": 2000,
+      "pass_probability_effect_and_mcnemar_only": 0.9994135510179827,
+      "reference_only_correct_probability": 0.175
+    },
+    {
+      "candidate_only_correct_probability": 0.2,
+      "expected_gain_pp": 10.0,
+      "n": 3000,
+      "pass_probability_effect_and_mcnemar_only": 0.5066694255577275,
+      "reference_only_correct_probability": 0.1
+    },
+    {
+      "candidate_only_correct_probability": 0.225,
+      "expected_gain_pp": 15.0,
+      "n": 3000,
+      "pass_probability_effect_and_mcnemar_only": 0.9999999142404006,
+      "reference_only_correct_probability": 0.075
+    },
+    {
+      "candidate_only_correct_probability": 0.25,
+      "expected_gain_pp": 20.0,
+      "n": 3000,
+      "pass_probability_effect_and_mcnemar_only": 1.0,
+      "reference_only_correct_probability": 0.05
+    },
+    {
+      "candidate_only_correct_probability": 0.325,
+      "expected_gain_pp": 15.0,
+      "n": 3000,
+      "pass_probability_effect_and_mcnemar_only": 0.9999637466593831,
+      "reference_only_correct_probability": 0.175
+    },
+    {
+      "candidate_only_correct_probability": 0.2,
+      "expected_gain_pp": 10.0,
+      "n": 4000,
+      "pass_probability_effect_and_mcnemar_only": 0.5057758921108019,
+      "reference_only_correct_probability": 0.1
+    },
+    {
+      "candidate_only_correct_probability": 0.225,
+      "expected_gain_pp": 15.0,
+      "n": 4000,
+      "pass_probability_effect_and_mcnemar_only": 0.9999999991881711,
+      "reference_only_correct_probability": 0.075
+    },
+    {
+      "candidate_only_correct_probability": 0.25,
+      "expected_gain_pp": 20.0,
+      "n": 4000,
+      "pass_probability_effect_and_mcnemar_only": 1.0,
+      "reference_only_correct_probability": 0.05
+    },
+    {
+      "candidate_only_correct_probability": 0.325,
+      "expected_gain_pp": 15.0,
+      "n": 4000,
+      "pass_probability_effect_and_mcnemar_only": 0.9999976503028096,
+      "reference_only_correct_probability": 0.175
+    },
+    {
+      "candidate_only_correct_probability": 0.2,
+      "expected_gain_pp": 10.0,
+      "n": 5000,
+      "pass_probability_effect_and_mcnemar_only": 0.505166115040777,
+      "reference_only_correct_probability": 0.1
+    },
+    {
+      "candidate_only_correct_probability": 0.225,
+      "expected_gain_pp": 15.0,
+      "n": 5000,
+      "pass_probability_effect_and_mcnemar_only": 0.9999999999920897,
+      "reference_only_correct_probability": 0.075
+    },
+    {
+      "candidate_only_correct_probability": 0.25,
+      "expected_gain_pp": 20.0,
+      "n": 5000,
+      "pass_probability_effect_and_mcnemar_only": 1.0000000000000002,
+      "reference_only_correct_probability": 0.05
+    },
+    {
+      "candidate_only_correct_probability": 0.325,
+      "expected_gain_pp": 15.0,
+      "n": 5000,
+      "pass_probability_effect_and_mcnemar_only": 0.9999998435048213,
+      "reference_only_correct_probability": 0.175
+    }
+  ],
+  "status": "PLANNING_ASSUMPTIONS_NOT_EXPERIMENTAL_RESULT"
+}
