@@ -126,6 +126,31 @@ def ranked_gate_frontier(y,p4,p8,p24,base_reads,available,model_threshold,score,
     return rows
 
 
+def route_ranked(y,p4,p8,p24,base_reads,available,model_threshold,score,budget_share):
+    """Fixed query budget: force disagreements, then spend remaining quota by score rank."""
+    p4=np.asarray(p4);p8=np.asarray(p8);p24=np.asarray(p24);score=np.asarray(score)
+    v4=p4>=model_threshold;v8=p8>=model_threshold;v24=p24>=model_threshold
+    forced=v4!=v8;eligible=np.flatnonzero(~forced)
+    total=max(int(forced.sum()),int(round(float(budget_share)*len(p4))))
+    k=min(len(eligible),max(0,total-int(forced.sum())))
+    order=eligible[np.argsort(-score[eligible],kind="stable")]
+    query=forced.copy();query[order[:k]]=True
+    pred=np.where(query,v24,v8).astype(bool)
+    reads=np.where(query,np.asarray(available),np.asarray(base_reads))
+    return pred,reads,query
+
+
+def tune_ranked_budget(y,p4,p8,p24,base_reads,available,model_threshold,score):
+    grid=np.linspace(.01,1.0,100)
+    frontier=ranked_gate_frontier(y,p4,p8,p24,base_reads,available,model_threshold,score,grid)
+    feasible=[row for row in frontier if row["metrics"]["fpr"]<=.03 and row["metrics"]["fnr"]<=.10
+              and row["metrics"]["ber"]<=.10 and row["metrics"]["sensitivity"]>=.90]
+    if not feasible: return None
+    chosen=min(feasible,key=lambda r:(r["mean_reads"],r["metrics"]["ber"],r["metrics"]["fpr"],r["actual_query_share"]))
+    return {"budget_share":chosen["actual_query_share"],"metrics":chosen["metrics"],
+            "mean_reads":chosen["mean_reads"],"selection_rule":"minimum validation reads among fixed query budgets meeting point gates"}
+
+
 def tune_margin(y,p4,p8,p24,base_reads,available,model_threshold):
     margins=np.minimum(np.abs(p4-model_threshold),np.abs(p8-model_threshold))
     grid=np.unique(np.r_[np.quantile(margins,np.linspace(0,1,201)),np.inf])
@@ -275,6 +300,8 @@ def run(cache:Path, workdir:Path, output:Path):
         value_score= predict_net_value(value_models,x_context_t[split:])
         value_chosen=tune_utility(y_t[split:],p4t[split:],p8t[split:],p24t[split:],
                                   reads_t[split:],avail_t[split:],threshold,value_score)
+        value_budget=tune_ranked_budget(y_t[split:],p4t[split:],p8t[split:],p24t[split:],
+                                        reads_t[split:],avail_t[split:],threshold,value_score)
         val_agree=(p4t[split:]>=threshold)==(p8t[split:]>=threshold)
         value_rank_validation=rank_value_audit(value_score[val_agree],utility_target[split:][val_agree])
         value_frontier_validation=ranked_gate_frontier(y_t[split:],p4t[split:],p8t[split:],p24t[split:],
@@ -291,6 +318,7 @@ def run(cache:Path, workdir:Path, output:Path):
                         "context_value_ranker":{"train_n":split,"validation_n":int(len(tune_ix)-split),
                             "feature_count":int(x_context_t.shape[1]),"target_counts":{str(v):int((utility_target[:split]==v).sum()) for v in (-1.,0.,1.)},
                             "classifier":value_models[2],"validation_gate":value_chosen,
+                            "validation_fixed_budget":value_budget,
                             "validation_value_ranking":value_rank_validation,
                             "validation_frontier":value_frontier_validation}},
                 "test":"NOT_EVALUATED_NO_TUNE_GATE"}
@@ -335,6 +363,15 @@ def run(cache:Path, workdir:Path, output:Path):
                     "value_ranking":rank_value_audit(value_score_test[agree_e],gain_test[agree_e]),
                     "ranked_frontier":ranked_gate_frontier(y,p4e,p8e,p24e,reads_e,avail_e,
                                                              threshold,value_score_test)}
+            result["test"]["context_budget_gate"]=None
+            if value_budget is not None:
+                pred_b,reads_b,query_b=route_ranked(y,p4e,p8e,p24e,reads_e,avail_e,threshold,
+                                                    value_score_test,value_budget["budget_share"])
+                rand_b=matched_random_extension(y,p4e,p8e,p24e,reads_e,avail_e,threshold,float(np.mean(query_b)))
+                rand_b["gate_ber_beats_random_share"]=bool(confusion(y,pred_b)["ber"]<rand_b["ber_mean"])
+                result["test"]["context_budget_gate"]={"budget_share_from_validation":value_budget["budget_share"],
+                    "metrics":confusion(y,pred_b),"mean_reads":float(np.mean(reads_b)),
+                    "query_share":float(np.mean(query_b)),"matched_random_extension":rand_b}
     output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(json.dumps(result,sort_keys=True,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     print(json.dumps(result,sort_keys=True,separators=(",",":")),flush=True)
