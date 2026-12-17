@@ -32,5 +32,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: r21-${{ matrix.site }}-read-value
-          path: runs/r21-gate/result.json
+          path: runs/r21-${{ matrix.site }}-gate/result.json
           if-no-files-found: ignore
