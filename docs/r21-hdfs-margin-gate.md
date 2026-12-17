@@ -18,6 +18,8 @@ Kolejny wariant rozszerza wejście do 103 cech dostępnych po ośmiu wpisach: wc
 
 Wersja z kontrolą budżetu dobiera na tej samej późniejszej części TUNE stały udział zapytań z siatki 1–100%, po czym w każdej próbie wybiera najwyżej ocenione przypadki do tego limitu. Niezgodne wczesne głosy nadal wymuszają przedłużenie. To odróżnia skalowanie kwantylowe od stałego progu wyniku, który może wybierać inną liczbę przypadków po zmianie rozkładu ocen. W tej implementacji ranking jest liczony dla całej ocenianej partii; zastosowanie strumieniowe wymaga osobnego sprawdzenia opóźnienia i sposobu tworzenia partii.
 
+Kolejny pomiar ogranicza ranking do kolejnych partii 1, 16, 64, 256, 512 lub 1024 jednostek, więc selektor nie może wybierać zdarzeń z przyszłych partii. Dla każdej jednostki liczymy czas od jej ósmego zdarzenia do najpóźniejszego ósmego zdarzenia w danej partii. To tylko przybliżenie oczekiwania wynikające z osi czasu archiwum HDFS; nie obejmuje opóźnienia ingestii, inferencji, kolejek ani działania wdrożeniowego.
+
 Raport oblicza też górną granicę oracle: wykorzystuje etykietę oraz wynik v24, by wskazać ex post te zgodne wczesne głosy, których przedłużenie poprawiłoby decyzję. Oracle nie jest wykonalnym selektorem ani wynikiem metody. Odpowiada jedynie na pytanie, jaki pułap jakości i kosztu daje sama akcja „przedłuż do v24”, gdyby idealnie znać zysk każdego zapytania.
 
 ## Ograniczenia i status
