@@ -186,6 +186,24 @@ def evaluate_ranked_batches(y,p4,p8,p24,base_reads,available,model_threshold,sco
     return rows
 
 
+def tune_batch_budget(y,p4,p8,p24,base_reads,available,model_threshold,score,ready_time,
+                      batch_sizes=(16,64,256),budget_grid=None):
+    """Choose one fixed quota that meets point gates in every TUNE batch size."""
+    if budget_grid is None: budget_grid=np.linspace(.10,1.0,91)
+    feasible=[]
+    for share in budget_grid:
+        rows=evaluate_ranked_batches(y,p4,p8,p24,base_reads,available,model_threshold,
+                                     score,float(share),ready_time,batch_sizes)
+        if all(r["metrics"]["fpr"]<=.03 and r["metrics"]["fnr"]<=.10 and
+               r["metrics"]["ber"]<=.10 and r["metrics"]["sensitivity"]>=.90 for r in rows):
+            feasible.append((float(np.mean([r["mean_reads"] for r in rows])),float(share),rows))
+    if not feasible: return None
+    mean_reads,share,rows=min(feasible,key=lambda r:(r[0],r[1]))
+    return {"budget_share":share,"batch_sizes":list(batch_sizes),"mean_reads_across_batches":mean_reads,
+            "validation_by_batch":rows,
+            "selection_rule":"minimum mean reads with all point quality gates met at each configured TUNE batch size"}
+
+
 def tune_margin(y,p4,p8,p24,base_reads,available,model_threshold):
     margins=np.minimum(np.abs(p4-model_threshold),np.abs(p8-model_threshold))
     grid=np.unique(np.r_[np.quantile(margins,np.linspace(0,1,201)),np.inf])
@@ -348,6 +366,8 @@ def run(cache:Path, workdir:Path, output:Path):
         value_batch_validation=(evaluate_ranked_batches(y_t[split:],p4t[split:],p8t[split:],p24t[split:],
             reads_t[split:],avail_t[split:],threshold,value_score,value_budget["budget_share"],
             prefix_ready_time(tune_ix[split:])) if value_budget is not None else None)
+        value_batch_budget=tune_batch_budget(y_t[split:],p4t[split:],p8t[split:],p24t[split:],
+            reads_t[split:],avail_t[split:],threshold,value_score,prefix_ready_time(tune_ix[split:]))
         result={"study":"R21-HDFS-MARGIN-GATE","status":"DEVELOPMENT_ONLY_HISTORICAL_TEST_PREVIOUSLY_OPENED",
                 "source_archive_sha256":json.loads((root/"sources.json").read_text())["hdfs"]["sha256"],
                 "observer_file_sha256":sha(model_path),"selected_observer":freeze["selected"],
@@ -363,7 +383,8 @@ def run(cache:Path, workdir:Path, output:Path):
                             "validation_fixed_budget":value_budget,
                             "validation_value_ranking":value_rank_validation,
                             "validation_frontier":value_frontier_validation,
-                            "validation_batch_frontier":value_batch_validation}},
+                            "validation_batch_frontier":value_batch_validation,
+                            "validation_batch_budget":value_batch_budget}},
                 "test":"NOT_EVALUATED_NO_TUNE_GATE"}
         if chosen is not None:
             p4e,p8e,p24e,avail_e=stage_arrays(test_ix); base_e,reads_e=baseline(test_ix)
@@ -418,6 +439,12 @@ def run(cache:Path, workdir:Path, output:Path):
                 result["test"]["bounded_batch_frontier"]=evaluate_ranked_batches(y,p4e,p8e,p24e,
                     reads_e,avail_e,threshold,value_score_test,value_budget["budget_share"],
                     prefix_ready_time(test_ix))
+                result["test"]["robust_batch_budget_gate"]=(evaluate_ranked_batches(y,p4e,p8e,p24e,
+                    reads_e,avail_e,threshold,value_score_test,value_batch_budget["budget_share"],
+                    prefix_ready_time(test_ix),tuple(value_batch_budget["batch_sizes"]))
+                    if value_batch_budget is not None else None)
+                if value_batch_budget is not None:
+                    result["test"]["robust_batch_budget_share_from_tune"]=value_batch_budget["budget_share"]
     output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(json.dumps(result,sort_keys=True,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     print(json.dumps(result,sort_keys=True,separators=(",",":")),flush=True)
