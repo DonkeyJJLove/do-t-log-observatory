@@ -171,6 +171,36 @@ def route_ranked_batches(p4,p8,p24,base_reads,available,model_threshold,score,
     return pred,reads,query,wait
 
 
+def route_random_batches(p4,p8,p24,base_reads,available,model_threshold,
+                         budget_share,batch_size,rng):
+    p4=np.asarray(p4);p8=np.asarray(p8);p24=np.asarray(p24);n=len(p4)
+    v4=p4>=model_threshold;v8=p8>=model_threshold;v24=p24>=model_threshold
+    query=np.zeros(n,dtype=bool)
+    for start in range(0,n,batch_size):
+        stop=min(n,start+batch_size);ix=np.arange(start,stop);forced=v4[ix]!=v8[ix]
+        eligible=ix[~forced];target=max(int(forced.sum()),int(round(float(budget_share)*len(ix))))
+        k=min(len(eligible),max(0,target-int(forced.sum())))
+        query[ix[forced]]=True
+        if k: query[rng.choice(eligible,size=k,replace=False)]=True
+    pred=np.where(query,v24,v8).astype(bool)
+    reads=np.where(query,np.asarray(available),np.asarray(base_reads))
+    return pred,reads,query
+
+
+def matched_random_batch_control(y,p4,p8,p24,base_reads,available,model_threshold,
+                                budget_share,batch_size,repeats=500,seed=20261217):
+    rng=np.random.default_rng(seed);scores=[];reads=[]
+    for _ in range(repeats):
+        pred,cost,_=route_random_batches(p4,p8,p24,base_reads,available,
+            model_threshold,budget_share,batch_size,rng)
+        scores.append(confusion(y,pred));reads.append(float(np.mean(cost)))
+    ber=np.array([v["ber"] for v in scores]);fnr=np.array([v["fnr"] for v in scores]);fpr=np.array([v["fpr"] for v in scores])
+    return {"repeats":repeats,"seed":seed,"batch_size":batch_size,"budget_share":budget_share,
+            "ber_mean":float(ber.mean()),"ber_p05":float(np.quantile(ber,.05)),
+            "ber_p95":float(np.quantile(ber,.95)),"fnr_mean":float(fnr.mean()),
+            "fpr_mean":float(fpr.mean()),"mean_reads":float(np.mean(reads))}
+
+
 def evaluate_ranked_batches(y,p4,p8,p24,base_reads,available,model_threshold,score,
                             budget_share,ready_time,batch_sizes=(1,16,64,256,512,1024)):
     rows=[]
@@ -445,6 +475,14 @@ def run(cache:Path, workdir:Path, output:Path):
                     if value_batch_budget is not None else None)
                 if value_batch_budget is not None:
                     result["test"]["robust_batch_budget_share_from_tune"]=value_batch_budget["budget_share"]
+                    by_size={r["batch_size"]:r for r in result["test"]["robust_batch_budget_gate"]}
+                    controls=[]
+                    for size in (64,256):
+                        control=matched_random_batch_control(y,p4e,p8e,p24e,reads_e,avail_e,threshold,
+                            value_batch_budget["budget_share"],size,repeats=500)
+                        control["ranker_ber_beats_random_batch"]=bool(by_size[size]["metrics"]["ber"]<control["ber_mean"])
+                        controls.append(control)
+                    result["test"]["matched_random_batch_controls"]=controls
     output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(json.dumps(result,sort_keys=True,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     print(json.dumps(result,sort_keys=True,separators=(",",":")),flush=True)
