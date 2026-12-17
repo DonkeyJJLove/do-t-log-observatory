@@ -1,4 +1,4 @@
-name: R21 cross-dataset read-value and threshold diagnostics
+name: R21 cross-dataset threshold-vector replay diagnostic
 on:
   push:
     branches: [main]
