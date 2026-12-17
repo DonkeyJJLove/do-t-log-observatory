@@ -34,6 +34,22 @@ def route(p4,p8,p24,base_reads,available,model_threshold,margin_cut):
     return decision,reads,query
 
 
+def utility_features(p4,p8,model_threshold):
+    p4=np.asarray(p4); p8=np.asarray(p8)
+    return np.column_stack((p4,p8,np.abs(p4-model_threshold),np.abs(p8-model_threshold),
+                            np.abs(p4-p8),(p4>=model_threshold).astype(float),
+                            (p8>=model_threshold).astype(float),np.minimum(p4,p8),np.maximum(p4,p8)))
+
+
+def route_utility(p4,p8,p24,base_reads,available,model_threshold,gain,cut):
+    p4=np.asarray(p4);p8=np.asarray(p8);p24=np.asarray(p24)
+    v4=p4>=model_threshold;v8=p8>=model_threshold;v24=p24>=model_threshold
+    query=(v4!=v8)|(np.asarray(gain)>=cut)
+    decision=np.where(query,v24,v8).astype(bool)
+    reads=np.where(query,np.asarray(available),np.asarray(base_reads))
+    return decision,reads,query
+
+
 def tune_margin(y,p4,p8,p24,base_reads,available,model_threshold):
     margins=np.minimum(np.abs(p4-model_threshold),np.abs(p8-model_threshold))
     grid=np.unique(np.r_[np.quantile(margins,np.linspace(0,1,201)),np.inf])
@@ -48,6 +64,21 @@ def tune_margin(y,p4,p8,p24,base_reads,available,model_threshold):
     mean_reads,ber,fpr,cut,cm=min(feasible,key=lambda z:(z[0],z[1],z[2],z[3]))
     return {"margin_cut":cut,"metrics":cm,"mean_reads":mean_reads,
             "selection_rule":"minimum TUNE mean reads among candidates meeting FPR<=3%, FNR<=10%, BER<=10%, sensitivity>=90%"}
+
+
+def tune_utility(y,p4,p8,p24,base_reads,available,model_threshold,gain):
+    gains=np.asarray(gain)
+    grid=np.unique(np.r_[np.quantile(gains,np.linspace(0,1,201)),np.inf])
+    feasible=[]
+    for cut in grid:
+        pred,reads,_=route_utility(p4,p8,p24,base_reads,available,model_threshold,gains,float(cut))
+        cm=confusion(y,pred)
+        if cm["fpr"]<=.03 and cm["fnr"]<=.10 and cm["ber"]<=.10 and cm["sensitivity"]>=.90:
+            feasible.append((float(np.mean(reads)),cm["ber"],cm["fpr"],float(cut),cm))
+    if not feasible: return None
+    mean_reads,ber,fpr,cut,cm=min(feasible,key=lambda z:(z[0],z[1],z[2],z[3]))
+    return {"gain_cut":cut,"metrics":cm,"mean_reads":mean_reads,
+            "selection_rule":"minimum validation mean reads among candidates meeting FPR<=3%, FNR<=10%, BER<=10%, sensitivity>=90%"}
 
 
 def matched_random_extension(y,p4,p8,p24,base_reads,available,model_threshold,query_share,
@@ -114,12 +145,29 @@ def run(cache:Path, workdir:Path, output:Path):
             pred,_,_,reads=run_policy(model,token[ix],time[ix])
             return pred,reads
         p4t,p8t,p24t,avail_t=stage_arrays(tune_ix); base_t,reads_t=baseline(tune_ix)
-        chosen=tune_margin(key["y"][tune_ix],p4t,p8t,p24t,reads_t,avail_t,threshold)
+        y_t=key["y"][tune_ix]
+        chosen=tune_margin(y_t,p4t,p8t,p24t,reads_t,avail_t,threshold)
+        # Chronological split inside TUNE: fit read-value model on its first 60%,
+        # select only a query cutoff on the later 40%.
+        split=max(1,int(len(tune_ix)*.60))
+        from sklearn.tree import DecisionTreeRegressor
+        x_t=utility_features(p4t,p8t,threshold)
+        v4t=p4t>=threshold;v8t=p8t>=threshold;v24t=p24t>=threshold
+        utility_target=(v24t==y_t).astype(float)-(v8t==y_t).astype(float)
+        utility_model=DecisionTreeRegressor(max_leaf_nodes=8,min_samples_leaf=100,random_state=20261217)
+        utility_model.fit(x_t[:split],utility_target[:split])
+        utility_score=utility_model.predict(x_t[split:])
+        utility_chosen=tune_utility(y_t[split:],p4t[split:],p8t[split:],p24t[split:],
+                                    reads_t[split:],avail_t[split:],threshold,utility_score)
         result={"study":"R21-HDFS-MARGIN-GATE","status":"DEVELOPMENT_ONLY_HISTORICAL_TEST_PREVIOUSLY_OPENED",
                 "source_archive_sha256":json.loads((root/"sources.json").read_text())["hdfs"]["sha256"],
                 "observer_file_sha256":sha(model_path),"selected_observer":freeze["selected"],
                 "score_semantics":"raw decision-tree leaf positive-class frequencies; not probability-calibrated",
-                "tune":{"n":int(len(tune_ix)),"baseline":confusion(key["y"][tune_ix],base_t),"selected_gate":chosen},
+                "tune":{"n":int(len(tune_ix)),"baseline":confusion(y_t,base_t),"selected_gate":chosen,
+                        "utility_model":{"train_n":split,"validation_n":int(len(tune_ix)-split),
+                            "train_gain_counts":{str(v):int((utility_target[:split]==v).sum()) for v in (-1.,0.,1.)},
+                            "tree":{"max_leaf_nodes":8,"min_samples_leaf":100,"random_state":20261217},
+                            "validation_gate":utility_chosen}},
                 "test":"NOT_EVALUATED_NO_TUNE_GATE"}
         if chosen is not None:
             p4e,p8e,p24e,avail_e=stage_arrays(test_ix); base_e,reads_e=baseline(test_ix)
@@ -128,10 +176,21 @@ def run(cache:Path, workdir:Path, output:Path):
             random_control=matched_random_extension(y,p4e,p8e,p24e,reads_e,avail_e,threshold,
                                                     float(np.mean(queried)))
             random_control["gate_ber_beats_random_share"]=bool(confusion(y,pred)["ber"]<random_control["ber_mean"])
+            utility_test=None
+            if utility_chosen is not None:
+                p4u,p8u,p24u,avail_u=stage_arrays(test_ix); base_u,reads_u=baseline(test_ix)
+                utility_score_test=utility_model.predict(utility_features(p4u,p8u,threshold))
+                pred_u,reads_u_gate,query_u=route_utility(p4u,p8u,p24u,reads_u,avail_u,threshold,
+                                                          utility_score_test,utility_chosen["gain_cut"])
+                rand_u=matched_random_extension(y,p4u,p8u,p24u,reads_u,avail_u,threshold,float(np.mean(query_u)))
+                rand_u["gate_ber_beats_random_share"]=bool(confusion(y,pred_u)["ber"]<rand_u["ber_mean"])
+                utility_test={"metrics":confusion(y,pred_u),"mean_reads":float(np.mean(reads_u_gate)),
+                              "query_share":float(np.mean(query_u)),"matched_random_extension":rand_u}
             result["test"]={"n":int(len(test_ix)),"baseline":confusion(y,base_e),
                 "selected_gate":confusion(y,pred),"mean_reads":float(np.mean(reads)),
                 "baseline_mean_reads":float(np.mean(reads_e)),"full_mean_available":float(np.mean(avail_e)),
                 "query_share":float(np.mean(queried)),"matched_random_extension":random_control,
+                "utility_gate":utility_test,
                 "status":"POST_HOC_DEVELOPMENT_DIAGNOSTIC_NOT_INDEPENDENT_QUALIFICATION"}
     output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(json.dumps(result,sort_keys=True,indent=2,allow_nan=False)+"\n",encoding="utf-8")
