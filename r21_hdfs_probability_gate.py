@@ -391,6 +391,26 @@ def run(cache:Path, workdir:Path, output:Path, site="hdfs"):
         def baseline(ix):
             pred,_,_,reads=run_policy(model,token[ix],time[ix])
             return pred,reads
+        if site=="hadoop" and len(tune_ix)==0:
+            # This archive has only 55 labeled application units and no TUNE role.
+            # Score it as frozen zero-shot transfer; never fit thresholds on its labels.
+            pred,reads=baseline(test_ix)
+            y=key["y"][test_ix]
+            available=(token[test_ix]>0).sum(axis=1)
+            result={"study":"R21-HADOOP-FROZEN-HDFS-TRANSFER",
+                "status":"HISTORICAL_TRANSFER_ONLY_NO_TUNE_SPLIT",
+                "source_archive_sha256":json.loads((root/"sources.json").read_text())[site]["sha256"],
+                "observer_site":model_site,"observer_file_sha256":sha(model_path),
+                "selected_observer":freeze["selected"],
+                "roles":{"tune":int(len(tune_ix)),"test":int(len(test_ix))},
+                "test":{"n":int(len(test_ix)),"baseline":confusion(y,pred),
+                    "mean_reads":float(np.mean(reads)),"mean_available":float(np.mean(available)),
+                    "per_unit_reads":reads.astype(int).tolist(),
+                    "warning":"all 55 units are historical TEST; descriptive transfer only"}}
+            output.parent.mkdir(parents=True,exist_ok=True)
+            output.write_text(json.dumps(result,sort_keys=True,indent=2,allow_nan=False)+"\\n",encoding="utf-8")
+            print(json.dumps(result,sort_keys=True,separators=(",",":")),flush=True)
+            return result
         def prefix_ready_time(ix):
             tok=token[ix];tm=time[ix];count=(tok>0).sum(axis=1)
             last=np.maximum(0,np.minimum(count,8)-1)
