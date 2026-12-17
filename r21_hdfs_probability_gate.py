@@ -106,6 +106,26 @@ def route_utility(p4,p8,p24,base_reads,available,model_threshold,gain,cut):
     return decision,reads,query
 
 
+def ranked_gate_frontier(y,p4,p8,p24,base_reads,available,model_threshold,score,
+                         query_shares=(.05,.10,.15,.20,.25,.30,.40,.50,.75,1.0)):
+    """Use only score to choose extensions; labels are used only for reported metrics."""
+    y=np.asarray(y,dtype=bool);p4=np.asarray(p4);p8=np.asarray(p8);p24=np.asarray(p24)
+    base_reads=np.asarray(base_reads);available=np.asarray(available);score=np.asarray(score)
+    v4=p4>=model_threshold;v8=p8>=model_threshold;v24=p24>=model_threshold
+    forced=v4!=v8;eligible=np.flatnonzero(~forced)
+    order=eligible[np.argsort(-score[eligible],kind="stable")]
+    rows=[]
+    for share in query_shares:
+        total=max(int(forced.sum()),int(round(float(share)*len(y))))
+        k=min(len(order),max(0,total-int(forced.sum())))
+        query=forced.copy();query[order[:k]]=True
+        pred=np.where(query,v24,v8);reads=np.where(query,available,base_reads)
+        rows.append({"requested_query_share":float(share),"actual_query_share":float(query.mean()),
+                     "queries":int(query.sum()),"metrics":confusion(y,pred),
+                     "mean_reads":float(np.mean(reads))})
+    return rows
+
+
 def tune_margin(y,p4,p8,p24,base_reads,available,model_threshold):
     margins=np.minimum(np.abs(p4-model_threshold),np.abs(p8-model_threshold))
     grid=np.unique(np.r_[np.quantile(margins,np.linspace(0,1,201)),np.inf])
@@ -257,6 +277,8 @@ def run(cache:Path, workdir:Path, output:Path):
                                   reads_t[split:],avail_t[split:],threshold,value_score)
         val_agree=(p4t[split:]>=threshold)==(p8t[split:]>=threshold)
         value_rank_validation=rank_value_audit(value_score[val_agree],utility_target[split:][val_agree])
+        value_frontier_validation=ranked_gate_frontier(y_t[split:],p4t[split:],p8t[split:],p24t[split:],
+            reads_t[split:],avail_t[split:],threshold,value_score)
         result={"study":"R21-HDFS-MARGIN-GATE","status":"DEVELOPMENT_ONLY_HISTORICAL_TEST_PREVIOUSLY_OPENED",
                 "source_archive_sha256":json.loads((root/"sources.json").read_text())["hdfs"]["sha256"],
                 "observer_file_sha256":sha(model_path),"selected_observer":freeze["selected"],
@@ -269,7 +291,8 @@ def run(cache:Path, workdir:Path, output:Path):
                         "context_value_ranker":{"train_n":split,"validation_n":int(len(tune_ix)-split),
                             "feature_count":int(x_context_t.shape[1]),"target_counts":{str(v):int((utility_target[:split]==v).sum()) for v in (-1.,0.,1.)},
                             "classifier":value_models[2],"validation_gate":value_chosen,
-                            "validation_value_ranking":value_rank_validation}},
+                            "validation_value_ranking":value_rank_validation,
+                            "validation_frontier":value_frontier_validation}},
                 "test":"NOT_EVALUATED_NO_TUNE_GATE"}
         if chosen is not None:
             p4e,p8e,p24e,avail_e=stage_arrays(test_ix); base_e,reads_e=baseline(test_ix)
@@ -309,7 +332,9 @@ def run(cache:Path, workdir:Path, output:Path):
                 result["test"]["context_value_gate"]={"metrics":confusion(y,pred_c),
                     "mean_reads":float(np.mean(reads_c)),"query_share":float(np.mean(query_c)),
                     "matched_random_extension":rand_c,
-                    "value_ranking":rank_value_audit(value_score_test[agree_e],gain_test[agree_e])}
+                    "value_ranking":rank_value_audit(value_score_test[agree_e],gain_test[agree_e]),
+                    "ranked_frontier":ranked_gate_frontier(y,p4e,p8e,p24e,reads_e,avail_e,
+                                                             threshold,value_score_test)}
     output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(json.dumps(result,sort_keys=True,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     print(json.dumps(result,sort_keys=True,separators=(",",":")),flush=True)
