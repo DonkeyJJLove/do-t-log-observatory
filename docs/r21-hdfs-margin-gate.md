@@ -16,6 +16,8 @@ Drugi wariant estymuje przyrost wartości odczytu. Małe drzewo regresyjne uczy 
 
 Kolejny wariant rozszerza wejście do 103 cech dostępnych po ośmiu wpisach: wczesne wyniki v4/v8, histogramy typów zdarzeń i przejść, histogram odstępów czasowych oraz czas rozpoczęcia i upływ od początku treningu. Dwa ważone lasy losowe osobno szeregują rozszerzenia korzystne i szkodliwe; ich różnica jest wynikiem wartości netto. Model uczy się na pierwszych 60% TUNE, a próg operacyjny jest wybierany na późniejszych 40%. Dodatkowo raport mierzy trafność rankingu dla 1%, 5% i 10% zapytań w zgodnych głosach. To test hipotezy o selekcji świadomej kontekstu i reżimu czasowego; cechy zegarowe nie stanowią same w sobie dowodu generalizacji.
 
+Wersja z kontrolą budżetu dobiera na tej samej późniejszej części TUNE stały udział zapytań z siatki 1–100%, po czym w każdej próbie wybiera najwyżej ocenione przypadki do tego limitu. Niezgodne wczesne głosy nadal wymuszają przedłużenie. To odróżnia skalowanie kwantylowe od stałego progu wyniku, który może wybierać inną liczbę przypadków po zmianie rozkładu ocen. W tej implementacji ranking jest liczony dla całej ocenianej partii; zastosowanie strumieniowe wymaga osobnego sprawdzenia opóźnienia i sposobu tworzenia partii.
+
 Raport oblicza też górną granicę oracle: wykorzystuje etykietę oraz wynik v24, by wskazać ex post te zgodne wczesne głosy, których przedłużenie poprawiłoby decyzję. Oracle nie jest wykonalnym selektorem ani wynikiem metody. Odpowiada jedynie na pytanie, jaki pułap jakości i kosztu daje sama akcja „przedłuż do v24”, gdyby idealnie znać zysk każdego zapytania.
 
 ## Ograniczenia i status
