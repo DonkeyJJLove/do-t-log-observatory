@@ -5,7 +5,9 @@ import numpy as np
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
 from r21_hdfs_probability_gate import (confusion,matched_random_extension,route,
-    oracle_extension_frontier,route_utility,tune_margin,utility_features)
+    fit_value_ranker,oracle_extension_frontier,predict_net_value,
+    prefix_context_features,rank_value_audit,
+    route_utility,tune_margin,utility_features)
 
 class ProbabilityGateTests(unittest.TestCase):
     def test_disagreement_always_requests_full_window_and_uses_actual_cost(self):
@@ -56,5 +58,24 @@ class ProbabilityGateTests(unittest.TestCase):
         self.assertEqual(result["beneficial_agreeing_extensions"],1)
         self.assertEqual(result["no_harm_query_all_beneficial"]["metrics"]["fn"],0)
         self.assertEqual(result["frontier"][0]["queries"],1)
+
+    def test_prefix_context_features_are_bounded_to_eight_events(self):
+        tok=np.array([[1,129,257,385,513,641,769,897,1025]])
+        tim=np.array([[1000,2000,3000,4000,5000,6000,7000,8000,9000]])
+        x=prefix_context_features(tok,tim,np.array([.1]),np.array([.2]),.5,1000)
+        self.assertEqual(x.shape,(1,103))
+        self.assertEqual(x[0,9:25].sum(),1.)
+
+    def test_rank_value_audit_prioritizes_observed_benefits(self):
+        result=rank_value_audit(np.array([.9,.8,.2,.1]),np.array([1,0,-1,0]))
+        self.assertEqual(result["top_k"][0]["beneficial"],1)
+
+    def test_net_value_ranker_fits_benefit_and_harm_models(self):
+        rng=np.random.default_rng(4)
+        x=rng.normal(size=(120,5));gain=np.zeros(120);gain[:10]=1;gain[10:20]=-1
+        models=fit_value_ranker(x,gain)
+        score=predict_net_value(models,x[:7])
+        self.assertEqual(score.shape,(7,))
+        self.assertTrue(np.all(np.isfinite(score)))
 
 if __name__=="__main__": unittest.main()
