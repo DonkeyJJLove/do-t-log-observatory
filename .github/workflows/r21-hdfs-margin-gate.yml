@@ -1,4 +1,4 @@
-name: R21 cross-dataset matched-random threshold comparison
+name: R21 cross-dataset three-dataset threshold transfer diagnostics
 on:
   push:
     branches: [main]
@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        site: [hdfs, bgl]
+        site: [hdfs, bgl, hadoop]
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
