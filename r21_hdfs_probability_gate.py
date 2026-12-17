@@ -358,6 +358,41 @@ def tune_stage_thresholds(y,p4,p8,p24,base_reads,available,
                                       r["metrics"]["fpr"],r["thresholds"]))
 
 
+def wilson_upper(success,total,z=1.6448536269514722):
+    """One-sided 95% Wilson upper bound for a binomial proportion."""
+    if total<=0: return None
+    p=float(success)/int(total); z2=z*z
+    den=1.+z2/total
+    center=(p+z2/(2.*total))/den
+    half=z*np.sqrt(p*(1.-p)/total+z2/(4.*total*total))/den
+    return float(min(1.,center+half))
+
+
+def stage_threshold_confidence(y,p4,p8,p24,base_reads,available,thresholds):
+    row=evaluate_stage_thresholds(y,p4,p8,p24,base_reads,available,thresholds)
+    m=row["metrics"]; negatives=m["tn"]+m["fp"]; positives=m["tp"]+m["fn"]
+    upper_fpr=wilson_upper(m["fp"],negatives); upper_fnr=wilson_upper(m["fn"],positives)
+    row["one_sided_95_wilson"]={"fpr_upper":upper_fpr,"fnr_upper":upper_fnr,
+        "ber_upper":(upper_fpr+upper_fnr)/2. if None not in (upper_fpr,upper_fnr) else None,
+        "sensitivity_lower":1.-upper_fnr if upper_fnr is not None else None}
+    return row
+
+
+def tune_stage_thresholds_confident(y,p4,p8,p24,base_reads,available,
+        grid=(.01,.025,.05,.075,.1,.15,.2,.25,.3,.4,.5,.6,.75,.9)):
+    """Select per-prefix thresholds whose one-sided 95% Wilson bounds meet all gates."""
+    from itertools import product
+    feasible=[]
+    for thresholds in product(grid,repeat=3):
+        row=stage_threshold_confidence(y,p4,p8,p24,base_reads,available,thresholds)
+        m=row["one_sided_95_wilson"]
+        if m["fpr_upper"]<=.03 and m["fnr_upper"]<=.10 and m["ber_upper"]<=.10 and m["sensitivity_lower"]>=.90:
+            feasible.append(row)
+    if not feasible: return None
+    return min(feasible,key=lambda r:(r["mean_reads"],r["one_sided_95_wilson"]["ber_upper"],
+                                      r["one_sided_95_wilson"]["fpr_upper"],r["thresholds"]))
+
+
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -428,6 +463,11 @@ def run(cache:Path, workdir:Path, output:Path, site="hdfs"):
         stage_threshold_validation=(evaluate_stage_thresholds(
             y_t[split:],p4t[split:],p8t[split:],p24t[split:],reads_t[split:],avail_t[split:],
             stage_threshold_fit["thresholds"]) if stage_threshold_fit is not None else None)
+        confident_stage_threshold_fit=tune_stage_thresholds_confident(
+            y_t[:split],p4t[:split],p8t[:split],p24t[:split],reads_t[:split],avail_t[:split])
+        confident_stage_threshold_validation=(stage_threshold_confidence(
+            y_t[split:],p4t[split:],p8t[split:],p24t[split:],reads_t[split:],avail_t[split:],
+            confident_stage_threshold_fit["thresholds"]) if confident_stage_threshold_fit is not None else None)
         from sklearn.tree import DecisionTreeRegressor
         x_t=utility_features(p4t,p8t,threshold)
         v4t=p4t>=threshold;v8t=p8t>=threshold;v24t=p24t>=threshold
@@ -461,6 +501,9 @@ def run(cache:Path, workdir:Path, output:Path, site="hdfs"):
                 "tune":{"n":int(len(tune_ix)),"baseline":confusion(y_t,base_t),"selected_gate":chosen,
                         "stage_threshold_diagnostic":{"fit_n":split,"validation_n":int(len(tune_ix)-split),
                             "fit_selection":stage_threshold_fit,"validation":stage_threshold_validation,
+                            "confidence_guard":{"fit_selection":confident_stage_threshold_fit,
+                                "validation":confident_stage_threshold_validation,
+                                "gate":"one-sided 95% Wilson upper FPR<=3%, upper FNR<=10%, upper BER<=10%; sensitivity lower>=90%"},
                             "status":"TUNE_INTERNAL_SPLIT_ONLY_NOT_APPLIED_TO_TEST"},
                         "utility_model":{"train_n":split,"validation_n":int(len(tune_ix)-split),
                             "train_gain_counts":{str(v):int((utility_target[:split]==v).sum()) for v in (-1.,0.,1.)},
