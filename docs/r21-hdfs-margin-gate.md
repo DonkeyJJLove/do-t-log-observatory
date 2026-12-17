@@ -22,6 +22,8 @@ Kolejny pomiar ogranicza ranking do kolejnych partii 1, 16, 64, 256, 512 lub 102
 
 Osobny regulator szuka najmniejszego wspólnego budżetu, który spełnia punktowe bramki jakości na częściach TUNE przy rozmiarach 16, 64 i 256. Następnie tę samą wartość sprawdza się na TEST w tych i większych partiach. Warunek ma ograniczyć wybór quota zależny od jednego ustawienia partii; nadal nie zastępuje niezależnej próby ani pomiaru opóźnienia produkcyjnego.
 
+Dla partii 64 i 256 wynik rankera jest porównywany z 500 losowymi przydziałami o tym samym budżecie w każdej partii. Losowanie zachowuje wymuszone przedłużenia przy niezgodnych głosach. Porównanie sprawdza, czy selektor wnosi informację przy ograniczeniu do lokalnego okna, a nie tylko przy rankingu całego zbioru.
+
 Raport oblicza też górną granicę oracle: wykorzystuje etykietę oraz wynik v24, by wskazać ex post te zgodne wczesne głosy, których przedłużenie poprawiłoby decyzję. Oracle nie jest wykonalnym selektorem ani wynikiem metody. Odpowiada jedynie na pytanie, jaki pułap jakości i kosztu daje sama akcja „przedłuż do v24”, gdyby idealnie znać zysk każdego zapytania.
 
 ## Ograniczenia i status
