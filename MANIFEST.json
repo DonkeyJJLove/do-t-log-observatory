@@ -66,7 +66,7 @@
   "train.py": "abd961b9c11354025e45ee409201e268a3c0c2c7ad30e37086405c24f85f1653",
   "verify.py": "20bc6e754ad5abeeebc7d8b57ceabc41cd2f209ea9242c43b2d11a29dfa41f2e",
   ".github/workflows/r21-hdfs-margin-gate.yml": "a37c244a0c974d1deb90d41c680e3d2373ad7abaae86db989f480e383053bbe7",
-  "docs/r21-hdfs-margin-gate.md": "2e5abc92a38ac42aeaec29d43d0d756e840072b4cb33a1e4f538e0c63ceaf69e",
+  "docs/r21-hdfs-margin-gate.md": "b2c07f7de1df5293e0d305fe7af4ba69e4ada391a5ed0a99424d31c14707e48c",
   "test_r21_probability_gate.py": "65eafae9b89b1b86c15a153efb4eea56bce25d8e639b550280359cc18e1b5455",
   "r21_hdfs_probability_gate.py": "0c2a941548fc51e3a775b4f779b315870e6d530ec4a9a6ce619f62bce4392f22"
 }
