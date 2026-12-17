@@ -525,6 +525,13 @@ def run(cache:Path, workdir:Path, output:Path, site="hdfs"):
                         control["ranker_ber_beats_random_batch"]=bool(by_size[size]["metrics"]["ber"]<control["ber_mean"])
                         controls.append(control)
                     result["test"]["matched_random_batch_controls"]=controls
+    if stage_threshold_fit is not None:
+        stage_test=result["test"]["stage_threshold_diagnostic"]
+        stage_random=matched_random_extension(y,p4e,p8e,p24e,reads_e,avail_e,threshold,
+            stage_test["query_share"],repeats=1000,seed=20261218)
+        stage_random["threshold_ber_beats_random_share"]=bool(
+            stage_test["metrics"]["ber"]<stage_random["ber_mean"])
+        stage_test["matched_random_extension"]=stage_random
     output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(json.dumps(result,sort_keys=True,indent=2,allow_nan=False)+"\n",encoding="utf-8")
     print(json.dumps(result,sort_keys=True,separators=(",",":")),flush=True)
