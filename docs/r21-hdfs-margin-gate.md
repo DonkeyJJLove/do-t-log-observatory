@@ -14,6 +14,8 @@ Po wybraniu bramki na TUNE, diagnostyka TEST porównuje ją również z 1000 los
 
 Drugi wariant estymuje przyrost wartości odczytu. Małe drzewo regresyjne uczy się na pierwszych 60% TUNE, przewidując różnicę poprawności etykiety po zastąpieniu wczesnego głosu v8 wynikiem v24 (−1, 0 lub +1). Dostaje wyłącznie cechy dostępne po 4 i 8 wpisach. Na chronologicznie późniejszych 40% TUNE wybiera się próg zapytania według tych samych bramek jakości i minimalnego kosztu odczytu. Jest to test uczenia selektora w czasie, nie kalibracja prawdopodobieństwa ani niezależna kwalifikacja.
 
+Kolejny wariant rozszerza wejście do 103 cech dostępnych po ośmiu wpisach: wczesne wyniki v4/v8, histogramy typów zdarzeń i przejść, histogram odstępów czasowych oraz czas rozpoczęcia i upływ od początku treningu. Dwa ważone lasy losowe osobno szeregują rozszerzenia korzystne i szkodliwe; ich różnica jest wynikiem wartości netto. Model uczy się na pierwszych 60% TUNE, a próg operacyjny jest wybierany na późniejszych 40%. Dodatkowo raport mierzy trafność rankingu dla 1%, 5% i 10% zapytań w zgodnych głosach. To test hipotezy o selekcji świadomej kontekstu i reżimu czasowego; cechy zegarowe nie stanowią same w sobie dowodu generalizacji.
+
 Raport oblicza też górną granicę oracle: wykorzystuje etykietę oraz wynik v24, by wskazać ex post te zgodne wczesne głosy, których przedłużenie poprawiłoby decyzję. Oracle nie jest wykonalnym selektorem ani wynikiem metody. Odpowiada jedynie na pytanie, jaki pułap jakości i kosztu daje sama akcja „przedłuż do v24”, gdyby idealnie znać zysk każdego zapytania.
 
 ## Ograniczenia i status
