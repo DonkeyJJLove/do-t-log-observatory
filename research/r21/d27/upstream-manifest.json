@@ -1,0 +1,71 @@
+{
+  "commit": "97cd067defd99df172053ba7f4ca5bbae57fe446",
+  "files": [
+    {
+      "git_blob": "f678f69b1aef0ad7fb786ef7d38a5bc7a6edf97b",
+      "path": "LICENSE.md",
+      "sha256": "a017c16b0beadd6686670ad3609a0130570e02fd8bd4f2d0ad18f46cedf76d1c"
+    },
+    {
+      "git_blob": "eab3b81084c2612afc52d935e53811f5529efe71",
+      "path": "bitset.go",
+      "sha256": "455cd6806833bbe74ac6c98f4319be59a59726849860c0249d017208f9c5f94d"
+    },
+    {
+      "git_blob": "dacf77f63ac5db12ff2a52811cbcfb5346905a2c",
+      "path": "checker.go",
+      "sha256": "0bcd388c3db031edfd431156de1cff5e5e96704c78b5e5b8fd7a92a616c78d92"
+    },
+    {
+      "git_blob": "f8567a16133929598d5439de3a1e996333ec9c98",
+      "path": "go.mod",
+      "sha256": "67c211849985c5a96679ac221d09e62ddcda0c6572b6bcfceaebd0b362d43344"
+    },
+    {
+      "git_blob": "ced6b0beb5e5afe4f6a4bd41edc7e5ba38676526",
+      "path": "model.go",
+      "sha256": "a455ca3ba1c8af55105f6b6fa06923dea5fb35d45c607bf3ef53ab877db04c6b"
+    },
+    {
+      "git_blob": "0379ae1e636bfc5df85a547452d47cc26d4f924d",
+      "path": "porcupine.go",
+      "sha256": "c0b8b0873292a3ee66577f72e18320864accf0dc57cd42452632a99d676a0e17"
+    },
+    {
+      "git_blob": "a551c462e597f67988077c9fd0a09aa1eaccead4",
+      "path": "porcupine_test.go",
+      "sha256": "628cbeab055c1ed6788e221eccd6919bb64f4b1151e80f346b50fcab04acb867"
+    },
+    {
+      "git_blob": "08d615caa7fcbe46a6fc64d903eacbc514fa0ab8",
+      "path": "visualization/index.css",
+      "sha256": "30c62f751cad60046e3a8061b55f97ea60c38506e1951e75be1047b91f49722c"
+    },
+    {
+      "git_blob": "d8c79f692481932bbf8766ea3ec9dca32995cab6",
+      "path": "visualization/index.html",
+      "sha256": "b6b3e7510439dcbdd28bd4ab91b1cc1ea5cfb57a2bdaa06a85282e56422ea00c"
+    },
+    {
+      "git_blob": "8eb5e8badd48455e9865b3320ce69bc9bc0a9e2c",
+      "path": "visualization/index.js",
+      "sha256": "78918d376cbc26eaaf0240a1ea39c30bc04994e91d95d5eafcab4f2e230b530e"
+    },
+    {
+      "git_blob": "3dcab75012d0c79ea01dd9dc7673aa8b51b4608f",
+      "path": "visualization/xo.config.js",
+      "sha256": "895c921e90cd6d2c8445128bf62e0cd15126af61de987efbe9f05a5cd5925253"
+    },
+    {
+      "git_blob": "dce94a018d95f0553e39e72de267cc50ef72325e",
+      "path": "visualization.go",
+      "sha256": "f7907e95f68de054c0ac67dd46a8c7227b583cbe922d0fdd52ebfd7c500c1d9e"
+    },
+    {
+      "git_blob": "fa11f554ea62b8076c934032e90d8a8bc4b442fe",
+      "path": "visualization_test.go",
+      "sha256": "1e6fb8791f74193512fc64f435237fc330694d2782b060f618f26f82e17c2eb1"
+    }
+  ],
+  "repository": "https://github.com/anishathalye/porcupine"
+}
