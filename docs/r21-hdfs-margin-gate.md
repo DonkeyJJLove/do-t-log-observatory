@@ -14,6 +14,8 @@ Po wybraniu bramki na TUNE, diagnostyka TEST porównuje ją również z 1000 los
 
 Drugi wariant estymuje przyrost wartości odczytu. Małe drzewo regresyjne uczy się na pierwszych 60% TUNE, przewidując różnicę poprawności etykiety po zastąpieniu wczesnego głosu v8 wynikiem v24 (−1, 0 lub +1). Dostaje wyłącznie cechy dostępne po 4 i 8 wpisach. Na chronologicznie późniejszych 40% TUNE wybiera się próg zapytania według tych samych bramek jakości i minimalnego kosztu odczytu. Jest to test uczenia selektora w czasie, nie kalibracja prawdopodobieństwa ani niezależna kwalifikacja.
 
+Raport oblicza też górną granicę oracle: wykorzystuje etykietę oraz wynik v24, by wskazać ex post te zgodne wczesne głosy, których przedłużenie poprawiłoby decyzję. Oracle nie jest wykonalnym selektorem ani wynikiem metody. Odpowiada jedynie na pytanie, jaki pułap jakości i kosztu daje sama akcja „przedłuż do v24”, gdyby idealnie znać zysk każdego zapytania.
+
 ## Ograniczenia i status
 
 Zbiór TEST HDFS został otwarty i wykorzystany w poprzedniej analizie granicy bramki. Dlatego niniejsze uruchomienie jest **post-hoc rozwojową diagnostyką**, a nie niezależnym R21 potwierdzeniem, prerejestrowanym testem ani dowodem przewagi. Wyniki służą wyłącznie ocenie, czy wczesny margines jest obiecującym sygnałem do przyszłej próby na nowym, zamrożonym zbiorze. Brak spełnienia bramek na TUNE albo brak oszczędności odczytów należy raportować jawnie.
