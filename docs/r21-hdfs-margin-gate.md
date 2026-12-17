@@ -12,6 +12,8 @@ Wartości drzewa to częstości klas w liściach, nie skalibrowane prawdopodobie
 
 Po wybraniu bramki na TUNE, diagnostyka TEST porównuje ją również z 1000 losowymi przydziałami tej samej liczby dodatkowych odczytów wśród przypadków, w których wczesne głosy są zgodne. Przypadki z niezgodnymi głosami są zawsze przedłużane w obu wariantach. Losowanie ma stałe ziarno i służy wyłącznie ocenie wartości informacyjnej selektora; nie zmienia bramki ani wyniku głównego.
 
+Drugi wariant estymuje przyrost wartości odczytu. Małe drzewo regresyjne uczy się na pierwszych 60% TUNE, przewidując różnicę poprawności etykiety po zastąpieniu wczesnego głosu v8 wynikiem v24 (−1, 0 lub +1). Dostaje wyłącznie cechy dostępne po 4 i 8 wpisach. Na chronologicznie późniejszych 40% TUNE wybiera się próg zapytania według tych samych bramek jakości i minimalnego kosztu odczytu. Jest to test uczenia selektora w czasie, nie kalibracja prawdopodobieństwa ani niezależna kwalifikacja.
+
 ## Ograniczenia i status
 
 Zbiór TEST HDFS został otwarty i wykorzystany w poprzedniej analizie granicy bramki. Dlatego niniejsze uruchomienie jest **post-hoc rozwojową diagnostyką**, a nie niezależnym R21 potwierdzeniem, prerejestrowanym testem ani dowodem przewagi. Wyniki służą wyłącznie ocenie, czy wczesny margines jest obiecującym sygnałem do przyszłej próby na nowym, zamrożonym zbiorze. Brak spełnienia bramek na TUNE albo brak oszczędności odczytów należy raportować jawnie.
