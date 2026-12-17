@@ -1,12 +1,13 @@
 {
   ".gitignore": "c95ffcd4fb80d93f984c2fcf889733e4da47ab923345c6c50b440383eec8b9e7",
   "PROTOKOL.md": "0abe194f0988c1d0f37fb3b84653c17de05a09c214813eaecc9d7ffab3c09224",
-  "README.md": "5a3f37701a6dda8573638ccb3d41ab6a9838712a3cc2003325eb22b1417643fe",
+  "README.md": "159abdb395ffa2f10cf34b0902ca61bd18f8e82c505c44ec6f4a2a53f2be096b",
   "certificate.py": "1ccfe47ad941169ebed36fd2210c48de1a28f2e99988c9d39e39b691d65f08a1",
   "docs/historia.md": "384b007f5ad275cc408cb46b4e7a9bf92d7fd756da35dbbc37e869c327f513cb",
   "docs/odtworzenie.md": "9c4ce5f9fcdbe8bd9f8c9cff28a8484241d2f4805e0b215c384d05b7eb75ff25",
   "docs/protokol-l2.md": "b83737f762811bc62847cb4d6f41a622dc3d3dca5876f647ccd1ffbf0323dd92",
   "docs/protokol-ssh.md": "be9599e925707cde638df5b547159ffb420b42cda45fc8b380729219cf7aba0e",
+  "docs/risk-frontier-hdfs.md": "62b31871deae1bc9c888959c24c21c7ba3fcac83560742df37fbaa373e3971c8",
   "docs/wyniki.md": "b8b02a8f53b6457460762207f03d416329d0d42102cdcb90400862b78b0ca501",
   "evaluate.py": "e0e23b5e6a2c42c65cdb59bfe63e2bb82e8af7ede48855a0c32ad929e3147764",
   "events.py": "2b6be7039545f44ee0bc9aac6b3a07b6a6304aaa22672df5796bee5d64e8de3a",
@@ -57,9 +58,11 @@
   "prepare.py": "80d16dad9affcdd63d2b71144d942a590021284bb293e22dca89471e310e3261",
   "reproduce.py": "278a06ab66edfa7f74a999cd53409eb3b825c4167631a48ff740e2df341f1d7a",
   "requirements.txt": "9065205926ce1cf97720f58b6ebdb76ef8f82a2669b18d861baf627f1a3e086d",
+  "risk_frontier_hdfs.py": "6af135fef9b0d1b2e5612d588de12936e96f4930ed87fdf4dc24eaa4a0cb9436",
   "sources.json": "3fa2fe5fcfb199b6fa0c83fcc4b752204842799561d2d564b9b42bd18d1d9110",
   "ssh.py": "dda1d130383418f795b3777f5ce529b8e556551bac6caaa87af0473ade0b715f",
   "test_observer.py": "f0c2f7dd35574e937ec0970419dc0f562bc3956f16c95f5b42fdc20afaab71b5",
+  "test_risk_frontier_hdfs.py": "a28b23e1946b34e1761ffe57faabeb5d9109baabf0eafff4f601f3c5e0804da4",
   "train.py": "abd961b9c11354025e45ee409201e268a3c0c2c7ad30e37086405c24f85f1653",
   "verify.py": "20bc6e754ad5abeeebc7d8b57ceabc41cd2f209ea9242c43b2d11a29dfa41f2e"
 }
