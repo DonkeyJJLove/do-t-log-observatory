@@ -1,0 +1,42 @@
+{
+  "actor": {
+    "accepted": 1600,
+    "permission_probes": {
+      "harness": {
+        "fd": "DENIED",
+        "mem": "DENIED"
+      },
+      "mediator": {
+        "fd": "DENIED",
+        "mem": "DENIED"
+      },
+      "verifier": {
+        "fd": "DENIED",
+        "mem": "DENIED"
+      }
+    },
+    "rejected": 4800,
+    "uid": 995
+  },
+  "all_permission_probes_denied": true,
+  "d22_sha256": "2a3ff60e610ad066c1186e233b8b21ae56d8f300b0a15d35d4f32257b3747332",
+  "mediator": {
+    "accepted": 1600,
+    "decisions_sha256": "74a67eba1b428bf25511a4dae759664f4ca655fca80ca9c7d302070e1b04272b",
+    "mediator_cpu_ns": 132328014,
+    "rejected": 4800,
+    "signed": 1600,
+    "source_read_bytes": 45334152
+  },
+  "n": 1600,
+  "seed": 202612172301,
+  "source_sha256": "6d09ca6f84be3d541e7d7123dec4b70206c6cdba64d4396d63cf5815369c8e6c",
+  "status": "CONTROLLED_SEPARATE_PROCESS_MEDIATOR_NOT_R21_QUALIFICATION",
+  "study": "R21-D23",
+  "verifier": {
+    "checked": 1600,
+    "decisions_sha256": "74a67eba1b428bf25511a4dae759664f4ca655fca80ca9c7d302070e1b04272b",
+    "oracle_bytes": 90717457
+  },
+  "wall_ns_including_audit_and_rejections": 1374880322
+}

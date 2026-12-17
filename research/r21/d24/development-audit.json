@@ -1,0 +1,95 @@
+{
+  "blockers": [
+    "controlled development only; no preregistered independent final labels/custody",
+    "equal-information reference ties quality; D20 gains are against readback with different information availability",
+    "partial resource measurements, not matched full resource caps",
+    "D21-D24 chains and repetitions are dependent"
+  ],
+  "development_findings": {
+    "D19": {
+      "all_arms_identical_quality": true,
+      "new_information_placement_not_matched_full_budget": true
+    },
+    "D20": [
+      {
+        "allocation": "drift",
+        "gain_pp_vs_equally_informed_grouped": 0.0,
+        "gain_pp_vs_readback_collector": 9.625000000000005,
+        "readback_cap_bytes": 131072,
+        "sensitivity_including_abstention": 0.9444444444444444
+      },
+      {
+        "allocation": "drift",
+        "gain_pp_vs_equally_informed_grouped": 0.0,
+        "gain_pp_vs_readback_collector": 23.87499999999999,
+        "readback_cap_bytes": 32768,
+        "sensitivity_including_abstention": 0.8888888888888888
+      },
+      {
+        "allocation": "nominal",
+        "gain_pp_vs_equally_informed_grouped": 0.0,
+        "gain_pp_vs_readback_collector": 9.500000000000009,
+        "readback_cap_bytes": 131072,
+        "sensitivity_including_abstention": 0.9767441860465116
+      },
+      {
+        "allocation": "nominal",
+        "gain_pp_vs_equally_informed_grouped": 0.0,
+        "gain_pp_vs_readback_collector": 22.375,
+        "readback_cap_bytes": 32768,
+        "sensitivity_including_abstention": 0.9689922480620154
+      }
+    ],
+    "D21": {
+      "blocked_mutations": 6400,
+      "chain_generations": 1600,
+      "correct": 1600,
+      "one_dependent_chain": true
+    },
+    "D22": [
+      {
+        "allocation": "large",
+        "equal_quality_gain_pp": 0,
+        "equally_informed_reference": "binary_two",
+        "reference_cpu_saving_paired_median": 0.018893328092835893
+      },
+      {
+        "allocation": "small",
+        "equal_quality_gain_pp": 0,
+        "equally_informed_reference": "binary_two",
+        "reference_cpu_saving_paired_median": -0.001210013455684611
+      }
+    ],
+    "D23": {
+      "chain_generations": 1600,
+      "checked": 1600,
+      "rejected": 4800,
+      "same_user_controlled_processes": true,
+      "signed": 1600
+    },
+    "D24": [
+      {
+        "allocation": "large",
+        "equal_quality_gain_pp": 0,
+        "equally_informed_reference": "digest_inline",
+        "reference_cpu_saving_paired_median": -0.006132890437688832
+      },
+      {
+        "allocation": "small",
+        "equal_quality_gain_pp": 0,
+        "equally_informed_reference": "digest_inline",
+        "reference_cpu_saving_paired_median": -0.014926220852461647
+      }
+    ]
+  },
+  "full_qualification_passes": 0,
+  "sources": {
+    "R21-D19": "a6b3aa2040d8c8fed1e7c4c3618bacd398955773e5e009641dc9c0b7f9f22af9",
+    "R21-D20": "08700c9e3da48219ef2b327c6540371af87d94164deca4ef688bd1e755c8b385",
+    "R21-D21": "304e0a64e24791c08a15e71e5e366175a10e8a20d75f47962cb24c743d334ac0",
+    "R21-D22": "60d58817403c74a964387a8a87a3858b2b9dc6e254f327a438dc95392b709d85",
+    "R21-D23": "9999e00fe5a9e3a7b07fe10c8399e99a3d47d56059577b68737778baf9fc0775",
+    "R21-D24": "6c5396fd57faedcfaeae06988372632f25a53cfa0dbb575adccc32d7a3a143d2"
+  },
+  "status": "BLOCKED_NO_FINAL_R21_DATA"
+}
