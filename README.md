@@ -57,3 +57,7 @@ echo '[]' | python infer_ssh.py
 ## Pochodzenie danych
 
 Surowe dzienniki pobieramy od wydawców. Publikujemy skróty, kod przetwarzania, modele i pozbawione treści źródłowych rejestry ocen. HDFS LogDeep i HDFS v1 to powiązane dane. OpenStack, BGL, Hadoop i OpenSSH opisują inne systemy, a ich etykiety mają odmienne znaczenie. Poprzednie repozytorium dotyczy czujników i przecieków. [Loghub](https://github.com/logpai/loghub) · [Archiwa Loghub na Zenodo](https://zenodo.org/records/8196385) · [AIT, dane i analiza sekwencji](https://github.com/ait-aecid/anomaly-detection-log-datasets/tree/5296693689e855576689ee0b98ea497bf7d8f513) · [DO-T dla czujników](https://github.com/DonkeyJJLove/do-t-semantic-cyclometer)
+
+## R20: koszt planowania a koszt całego toru
+
+W R20F cyklometr zachował decyzje i ślady silnego grupowanego planisty przy 46,87% mniejszym CPU w syntetycznym holdoucie. Osobny test rzeczywistego OpenTelemetry Collector Contrib v0.167.0 wykazał 30,65% oszczędności CPU analizy planowania, ale 3,15% CPU oraz 2,97% czasu ściennego całego przebiegu. Osiem sparowanych przypadków na dwóch izolowanych laboratoriach to wstępna kwalifikacja integracyjna, nie przewaga całego systemu. Pierwsza próba R20G zakończyła się błędem sesji i pozostaje wynikiem bez pomiaru. [Szczegóły i protokół dalszej falsyfikacji](https://github.com/DonkeyJJLove/writeups/blob/master/badania/predictive-observability/R20-wyniki-i-koncepcja-kontroli-czlowieka.md).
