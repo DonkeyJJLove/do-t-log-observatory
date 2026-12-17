@@ -478,6 +478,11 @@ def run(cache:Path, workdir:Path, output:Path, site="hdfs"):
                 "oracle_upper_bound":oracle,
                 "utility_gate":utility_test,
                 "context_value_gate":None,
+                "stage_threshold_diagnostic":(
+                    {**evaluate_stage_thresholds(y,p4e,p8e,p24e,reads_e,avail_e,
+                        stage_threshold_fit["thresholds"]),
+                     "status":"POST_HOC_HISTORICAL_TEST_DIAGNOSTIC"}
+                    if stage_threshold_fit is not None else None),
                 "status":"POST_HOC_DEVELOPMENT_DIAGNOSTIC_NOT_INDEPENDENT_QUALIFICATION"}
             if value_chosen is not None:
                 x_context_e=prefix_context_features(token[test_ix],time[test_ix],p4e,p8e,threshold,origin_ms)
