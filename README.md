@@ -26,6 +26,8 @@ Wspólna metodyka wyznacza dalszy proces projektowania. Aktualny zakres implemen
 
 **Co oznacza brak wpisu?** [Studium MOON ŁOŚ 16.0.3 DEV](https://github.com/DonkeyJJLove/writeups/blob/6aa64144911dbd9f4137e67bf0a5edaaf8ccc875/badania/predictive-observability/MOON-LOS-16.0.3-DEV.md) pozwala porównać pełny odczyt z zerem zdarzeń i utratę dostępu do kanału. W eksperymencie redukcji logów trzeba wydzielić jeszcze trzeci stan, czyli odczyt świadomie pominięty przez badaną metodę. Jako oszczędność można policzyć tylko pominięcie, dla którego potwierdzono dostępność danych w przebiegu referencyjnym. Takie rozróżnienie nie zmienia opublikowanych wyników R01–R15.
 
+W [MOON ŁOŚ 16.0.10 DEV](https://github.com/DonkeyJJLove/moon-los/blob/0dcddd6aef9314f5cd8d6b7719ba2f0c307c00c5/R27-RELEASE-16.0.10-DEV.md) K2 skraca obliczenia bez pomijania odczytów. Przy porównywaniu kosztów mierz oddzielnie pozyskanie logu i rekonstrukcję. Uzyskane w MOON 28,90% redukcji czasu obejmuje rekonstrukcję z walidacją i potwierdzeniem.
+
 ## Sprawdzenie i odtworzenie badania
 
 Do skontrolowania opublikowanych wyników wystarczy Python 3.12. Audyt sprawdza sumy SHA-256, przelicza tablice pomyłek z dwóch oddzielnych dzienników i porównuje decyzje pełne ze skróconymi.
